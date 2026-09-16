@@ -72,6 +72,51 @@ function Dashboard() {
   const newsState = news.data ?? DEMO_NEWS;
   const symbols = Object.values(data.symbols);
 
+  const artefacts = [
+    {
+      title: "Liquidity vs FVG",
+      summary: "How liquidity sweeps and fair value gaps behave as draw-on-liquidity zones.",
+      href: "/01_liquidity_vs_fvg.png",
+      type: "Diagram",
+    },
+    {
+      title: "Power of Three",
+      summary: "Accumulation, manipulation, and expansion phases in the 15-minute context.",
+      href: "/02_power_of_three.png",
+      type: "Diagram",
+    },
+    {
+      title: "News spike example",
+      summary: "A practical example of high-impact catalysts and news mode behaviour.",
+      href: "/03_news_spike_example.png",
+      type: "Chart",
+    },
+    {
+      title: "Dollar / Gold inverse",
+      summary: "Market relationship context between USD strength and XAUUSD pressure.",
+      href: "/04_dollar_gold_inverse.png",
+      type: "Reference",
+    },
+    {
+      title: "Capital isolation",
+      summary: "The concept of isolating capital direction and structural intent in execution.",
+      href: "/05_capital_isolation.png",
+      type: "Concept",
+    },
+    {
+      title: "ICT companion prototype prompt",
+      summary: "The core technical brief for the local Python companion service and API design.",
+      href: "/Devin_Prompt_ICT_Companion_Prototype.md",
+      type: "Markdown",
+    },
+    {
+      title: "Meeting notes",
+      summary: "Highlights from the Zoom session explaining liquidity, FVG, and execution context.",
+      href: "/Zak%20-%20The%20Billionaire's%20Club%20Fx%20Zoom%20Meeting%202026-08-30-2026.md",
+      type: "Notes",
+    },
+  ];
+
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
       <header className="flex flex-wrap items-end justify-between gap-4">
@@ -163,6 +208,45 @@ function Dashboard() {
           <SymbolCard key={state.symbol} state={state} />
         ))}
       </div>
+
+      <section className="mt-10">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="label-xs">Useful artefacts</p>
+            <h2 className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">
+              Research library
+            </h2>
+          </div>
+          <a
+            href="/research"
+            className="rounded-md border border-border bg-secondary px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-secondary-foreground transition-colors hover:bg-accent"
+          >
+            Open brief
+          </a>
+        </div>
+
+        <div className="mt-5 space-y-3">
+          {artefacts.map((artifact) => (
+            <a
+              key={artifact.title}
+              href={artifact.href}
+              target={artifact.href.startsWith("/") ? undefined : "_blank"}
+              rel={artifact.href.startsWith("/") ? undefined : "noreferrer"}
+              className="group flex flex-col gap-2 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/60 hover:bg-secondary/40 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                  {artifact.type}
+                </p>
+                <h3 className="mt-1 font-mono text-sm font-semibold uppercase tracking-[0.12em] text-foreground">
+                  {artifact.title}
+                </h3>
+              </div>
+              <p className="max-w-2xl text-sm text-muted-foreground">{artifact.summary}</p>
+            </a>
+          ))}
+        </div>
+      </section>
 
       <footer className="mt-10 text-xs text-muted-foreground">
         Context only — no orders are placed from this page.
