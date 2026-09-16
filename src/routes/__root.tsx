@@ -126,8 +126,34 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div className="min-h-screen bg-background text-foreground">
+        <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-sm">
+          <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+            <Link to="/" className="font-mono text-xs uppercase tracking-[0.2em] text-foreground">
+              ICT Companion
+            </Link>
+            <nav className="flex flex-wrap items-center gap-2">
+              <NavLink to="/" label="Dashboard" />
+              <NavLink to="/news" label="News" />
+              <NavLink to="/settings" label="Settings" />
+              <NavLink to="/research" label="Research" />
+            </nav>
+          </div>
+        </header>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+      </div>
     </QueryClientProvider>
+  );
+}
+
+function NavLink({ to, label }: { to: string; label: string }) {
+  return (
+    <Link
+      to={to}
+      className="rounded-md border border-border bg-secondary px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-secondary-foreground transition-colors hover:bg-accent"
+    >
+      {label}
+    </Link>
   );
 }

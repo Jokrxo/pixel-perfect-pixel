@@ -170,6 +170,18 @@ function Dashboard() {
         >
           Refresh
         </button>
+        <a
+          href="/settings"
+          className="rounded-md border border-border bg-secondary px-4 py-2 font-mono text-xs uppercase tracking-widest text-secondary-foreground transition-colors hover:bg-accent"
+        >
+          Settings
+        </a>
+        <a
+          href="/news"
+          className="rounded-md border border-border bg-secondary px-4 py-2 font-mono text-xs uppercase tracking-widest text-secondary-foreground transition-colors hover:bg-accent"
+        >
+          News
+        </a>
       </section>
 
       {!live && ready && (
@@ -205,7 +217,9 @@ function Dashboard() {
 
       <div className="mt-6 grid gap-6">
         {symbols.map((state) => (
-          <SymbolCard key={state.symbol} state={state} />
+          <a key={state.symbol} href={`/symbol/${state.symbol}`} className="block">
+            <SymbolCard state={state} />
+          </a>
         ))}
       </div>
 
