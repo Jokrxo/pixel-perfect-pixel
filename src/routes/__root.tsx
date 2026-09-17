@@ -8,9 +8,13 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { Activity, PanelLeft } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { AppSidebar } from "@/components/AppSidebar";
+import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 function NotFoundComponent() {
   return (
@@ -95,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
@@ -126,34 +130,31 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="min-h-screen bg-background text-foreground">
-        <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-sm">
-          <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-            <Link to="/" className="font-mono text-xs uppercase tracking-[0.2em] text-foreground">
-              ICT Companion
-            </Link>
-            <nav className="flex flex-wrap items-center gap-2">
-              <NavLink to="/" label="Dashboard" />
-              <NavLink to="/news" label="News" />
-              <NavLink to="/settings" label="Settings" />
-              <NavLink to="/research" label="Research" />
-            </nav>
-          </div>
-        </header>
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
-      </div>
+      <SidebarProvider>
+        <AppSidebar />
+        <SidebarInset className="min-w-0 overflow-hidden">
+          <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-border bg-background/90 px-3 backdrop-blur-sm sm:px-5">
+            <div className="flex items-center gap-2">
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <SidebarTrigger className="size-8 border border-border bg-secondary" aria-label="Toggle navigation">
+                    <PanelLeft />
+                  </SidebarTrigger>
+                </TooltipTrigger>
+                <TooltipContent>Toggle navigation</TooltipContent>
+              </Tooltip>
+              <span className="hidden font-mono text-[10px] uppercase text-muted-foreground sm:inline">
+                Read-only intelligence
+              </span>
+            </div>
+            <div className="flex items-center gap-2 font-mono text-[10px] uppercase text-muted-foreground">
+              <Activity className="size-3.5 text-bullish" />
+              <span>System online</span>
+            </div>
+          </header>
+          <Outlet />
+        </SidebarInset>
+      </SidebarProvider>
     </QueryClientProvider>
-  );
-}
-
-function NavLink({ to, label }: { to: string; label: string }) {
-  return (
-    <Link
-      to={to}
-      className="rounded-md border border-border bg-secondary px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-secondary-foreground transition-colors hover:bg-accent"
-    >
-      {label}
-    </Link>
   );
 }

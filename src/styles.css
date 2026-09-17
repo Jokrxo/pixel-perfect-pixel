@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * ICT Companion design system — dark trading terminal.
+ * ICT Companion design system — charcoal and ember market console.
  * All colours are oklch semantic tokens. Never hardcode colours in components.
  */
 
@@ -15,7 +15,7 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Work Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -41,34 +41,46 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-grid: var(--grid);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 :root {
-  --radius: 0.5rem;
-  --background: oklch(0.16 0.015 250);
-  --foreground: oklch(0.95 0.008 250);
-  --card: oklch(0.21 0.018 252);
-  --card-foreground: oklch(0.95 0.008 250);
-  --popover: oklch(0.21 0.018 252);
-  --popover-foreground: oklch(0.95 0.008 250);
-  --primary: oklch(0.78 0.15 85);
-  --primary-foreground: oklch(0.2 0.02 85);
-  --secondary: oklch(0.27 0.02 252);
-  --secondary-foreground: oklch(0.95 0.008 250);
-  --muted: oklch(0.25 0.018 252);
-  --muted-foreground: oklch(0.68 0.02 252);
-  --accent: oklch(0.3 0.03 252);
-  --accent-foreground: oklch(0.95 0.008 250);
+  --radius: 0.375rem;
+  --background: oklch(0.16 0.006 255);
+  --foreground: oklch(0.94 0.006 80);
+  --card: oklch(0.2 0.006 255);
+  --card-foreground: oklch(0.94 0.006 80);
+  --popover: oklch(0.2 0.006 255);
+  --popover-foreground: oklch(0.94 0.006 80);
+  --primary: oklch(0.65 0.18 32);
+  --primary-foreground: oklch(0.98 0.01 80);
+  --secondary: oklch(0.24 0.006 255);
+  --secondary-foreground: oklch(0.9 0.006 80);
+  --muted: oklch(0.23 0.006 255);
+  --muted-foreground: oklch(0.67 0.012 255);
+  --accent: oklch(0.28 0.012 30);
+  --accent-foreground: oklch(0.95 0.006 80);
   --destructive: oklch(0.62 0.2 22);
   --destructive-foreground: oklch(0.97 0.01 250);
-  --bullish: oklch(0.75 0.17 155);
+  --bullish: oklch(0.78 0.17 158);
   --bearish: oklch(0.66 0.19 22);
   --neutral: oklch(0.72 0.03 252);
   --warning: oklch(0.8 0.15 75);
-  --border: oklch(0.3 0.02 252);
-  --input: oklch(0.3 0.02 252);
-  --ring: oklch(0.78 0.15 85);
-  --grid: oklch(0.24 0.018 252);
+  --border: oklch(0.3 0.008 255);
+  --input: oklch(0.32 0.008 255);
+  --ring: oklch(0.65 0.18 32);
+  --grid: oklch(0.23 0.006 255);
+  --sidebar: oklch(0.135 0.006 255);
+  --sidebar-foreground: oklch(0.9 0.006 80);
+  --sidebar-accent: oklch(0.23 0.02 30);
+  --sidebar-accent-foreground: oklch(0.7 0.17 32);
+  --sidebar-border: oklch(0.27 0.008 255);
+  --sidebar-ring: oklch(0.65 0.18 32);
 }
 
 @layer base {
@@ -83,23 +95,41 @@
     background-image:
       linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
       linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
-    background-size: 48px 48px;
+    background-size: 32px 32px;
   }
 }
 
 @utility panel {
-  background-color: color-mix(in oklab, var(--color-card) 88%, transparent);
+  background-color: color-mix(in oklab, var(--color-card) 96%, transparent);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  backdrop-filter: blur(6px);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-foreground) 4%, transparent);
 }
 
 @utility label-xs {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: var(--color-muted-foreground);
+}
+
+@utility console-section {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-card);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-foreground) 4%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes console-enter {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .console-enter {
+    animation: console-enter 360ms ease-out both;
+  }
 }
 
 @utility num {
