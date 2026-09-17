@@ -22,23 +22,23 @@ export function SymbolCard({ state }: { state: SymbolState }) {
     (state.bias === "Bearish" && state.phase.direction === "bearish");
 
   return (
-    <article className="panel p-5">
-      <header className="flex items-start justify-between gap-4">
+    <article className="console-section h-full p-4 transition-colors hover:border-primary/40">
+      <header className="flex items-start justify-between gap-4 border-b border-border pb-4">
         <div>
-          <h3 className="font-mono text-lg font-semibold tracking-wide">{state.symbol}</h3>
-          <p className="num mt-1 text-2xl">{fmt(state.price)}</p>
+          <h3 className="font-mono text-sm font-semibold">{state.symbol}</h3>
+          <p className="num mt-1 text-2xl font-medium">{fmt(state.price)}</p>
         </div>
         <span
-          className={`rounded-md border px-3 py-1 font-mono text-xs uppercase tracking-widest ${biasTone[state.bias]}`}
+          className={`rounded-md border px-2.5 py-1 font-mono text-[10px] uppercase ${biasTone[state.bias]}`}
         >
           {state.bias}
         </span>
       </header>
 
-      <div className="mt-5 grid grid-cols-2 gap-4">
+      <div className="mt-4 grid grid-cols-2 gap-4">
         <div>
           <p className="label-xs">Power of Three</p>
-          <p className={`mt-1 font-mono text-sm font-semibold ${phaseTone[state.phase.phase]}`}>
+          <p className={`mt-1 font-mono text-xs font-semibold uppercase ${phaseTone[state.phase.phase]}`}>
             {state.phase.phase}
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
@@ -47,7 +47,7 @@ export function SymbolCard({ state }: { state: SymbolState }) {
         </div>
         <div>
           <p className="label-xs">Confidence</p>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted">
+          <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-muted">
             <div
               className="h-full rounded-full bg-primary"
               style={{ width: `${Math.round(state.confidence * 100)}%` }}
@@ -60,12 +60,12 @@ export function SymbolCard({ state }: { state: SymbolState }) {
       </div>
 
       {aligned && state.phase.phase === "Expansion" && (
-        <p className="mt-4 rounded-md border border-primary/40 bg-primary/10 px-3 py-2 font-mono text-xs uppercase tracking-widest text-primary">
+        <p className="mt-4 rounded-md border border-primary/40 bg-primary/10 px-3 py-2 font-mono text-[10px] uppercase text-primary">
           Confluence: bias + expansion aligned
         </p>
       )}
 
-      <div className="mt-5">
+      <div className="mt-4 border-t border-border pt-4">
         <p className="label-xs">Why</p>
         <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
           {state.reasons.map((reason) => (
@@ -77,7 +77,7 @@ export function SymbolCard({ state }: { state: SymbolState }) {
         </ul>
       </div>
 
-      <div className="mt-5 grid gap-4 sm:grid-cols-3">
+      <div className="mt-4 grid gap-4 border-t border-border pt-4 sm:grid-cols-3">
         <LevelList title="Fair value gaps" rows={state.levels.fair_value_gaps.map(zone)} />
         <LevelList title="Order blocks" rows={state.levels.order_blocks.map(zone)} />
         <LevelList
@@ -117,7 +117,7 @@ function LevelList({
         {rows.length === 0 && <li className="text-xs text-muted-foreground">None detected</li>}
         {rows.map((row) => (
           <li key={row.key} className="flex items-baseline justify-between gap-2">
-            <span className={`font-mono text-[11px] uppercase tracking-wider ${row.tone}`}>
+            <span className={`font-mono text-[10px] uppercase ${row.tone}`}>
               {row.label}
             </span>
             <span className="num text-xs text-foreground">{row.value}</span>
