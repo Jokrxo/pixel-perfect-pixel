@@ -22,6 +22,10 @@ export const Route = createFileRoute("/news")({
         name: "description",
         content: "Track the next high-impact events and news-mode status for the ICT companion dashboard.",
       },
+      { property: "og:title", content: "ICT Companion — News mode" },
+      { property: "og:description", content: "Track high-impact events and the current ICT news-mode status." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
 });

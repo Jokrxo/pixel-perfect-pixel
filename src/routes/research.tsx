@@ -88,6 +88,10 @@ export const Route = createFileRoute("/research")({
         content:
           "Product brief, notes, and reference artefacts for the ICT companion system and its market context model.",
       },
+      { property: "og:title", content: "ICT Companion — Research library & product brief" },
+      { property: "og:description", content: "Reference artefacts and product notes for the ICT market context model." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
 });
