@@ -23,6 +23,10 @@ export const Route = createFileRoute("/symbol/$symbol")({
         name: "description",
         content: "Deep dive into a single symbol bias, phase, levels, and confluence context.",
       },
+      { property: "og:title", content: "ICT Companion — Symbol detail" },
+      { property: "og:description", content: "Review market bias, Power of Three phase, levels, and confluence for one symbol." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
 });

@@ -23,6 +23,10 @@ export const Route = createFileRoute("/settings")({
         name: "description",
         content: "Configure the local service connection, MT5 settings, and basic companion alerts.",
       },
+      { property: "og:title", content: "ICT Companion — Settings" },
+      { property: "og:description", content: "Configure the local ICT service, MT5 connection, and companion alerts." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
 });
