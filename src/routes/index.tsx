@@ -1,8 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
+import {
+  Activity,
+  ArrowRight,
+  BookOpen,
+  CalendarClock,
+  CircleAlert,
+  RefreshCw,
+  Server,
+} from "lucide-react";
 
 import { SymbolCard } from "@/components/ict/SymbolCard";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   DEMO_BIAS,
   DEMO_NEWS,
@@ -25,6 +36,8 @@ export const Route = createFileRoute("/")({
         content:
           "Higher-timeframe ICT bias, 15-minute Power of Three phase, key levels and news mode.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Dashboard,
@@ -117,154 +130,143 @@ function Dashboard() {
     },
   ];
 
+  const bullishCount = symbols.filter((symbol) => symbol.bias === "Bullish").length;
+  const averageConfidence = symbols.reduce((sum, symbol) => sum + symbol.confidence, 0) / symbols.length;
+
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="label-xs">ICT Companion</p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
-            Higher-timeframe context
-          </h1>
-          <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-            Bias, Power of Three phase and key levels for NAS100 and XAUUSD. Your Expert
-            Advisor stays in charge of execution.
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <span
-            className={`h-2 w-2 rounded-full ${live ? "bg-bullish" : "bg-warning"}`}
-            aria-hidden
-          />
-          <span className="label-xs">{live ? "Live" : "Sample data"}</span>
-        </div>
-      </header>
-
-      <section className="panel mt-8 flex flex-wrap items-end gap-3 p-4">
-        <div className="min-w-56 flex-1">
-          <label htmlFor="service-url" className="label-xs">
-            Service address on your PC
-          </label>
-          <input
-            id="service-url"
-            value={draft}
-            onChange={(event) => setDraft(event.target.value)}
-            className="mt-2 w-full rounded-md border border-input bg-background px-3 py-2 font-mono text-sm text-foreground outline-none focus:border-ring"
-            placeholder={DEFAULT_URL}
-          />
-        </div>
-        <button
-          onClick={() => {
-            localStorage.setItem(STORAGE_KEY, draft);
-            setBaseUrl(draft);
-          }}
-          className="rounded-md bg-primary px-4 py-2 font-mono text-xs uppercase tracking-widest text-primary-foreground transition-opacity hover:opacity-90"
-        >
-          Connect
-        </button>
-        <button
-          onClick={() => {
-            bias.refetch();
-            news.refetch();
-          }}
-          className="rounded-md border border-border bg-secondary px-4 py-2 font-mono text-xs uppercase tracking-widest text-secondary-foreground transition-colors hover:bg-accent"
-        >
-          Refresh
-        </button>
-        <a
-          href="/settings"
-          className="rounded-md border border-border bg-secondary px-4 py-2 font-mono text-xs uppercase tracking-widest text-secondary-foreground transition-colors hover:bg-accent"
-        >
-          Settings
-        </a>
-        <a
-          href="/news"
-          className="rounded-md border border-border bg-secondary px-4 py-2 font-mono text-xs uppercase tracking-widest text-secondary-foreground transition-colors hover:bg-accent"
-        >
-          News
-        </a>
-      </section>
-
-      {!live && ready && (
-        <p className="mt-4 rounded-md border border-warning/40 bg-warning/10 px-4 py-3 text-sm text-foreground">
-          Not connected yet, so the figures below are sample values. Start the companion
-          service on your PC, then press Connect.
-        </p>
-      )}
-
-      <section className="mt-6 panel flex flex-wrap items-center justify-between gap-4 p-4">
-        <div>
-          <p className="label-xs">News mode</p>
-          <p
-            className={`mt-1 font-mono text-sm font-semibold ${
-              newsState.news_mode ? "text-bearish" : "text-bullish"
-            }`}
-          >
-            {newsState.news_mode ? "ON — stand aside" : "OFF — trading allowed"}
-          </p>
-        </div>
-        <ul className="flex flex-wrap gap-x-6 gap-y-2">
-          {newsState.upcoming.slice(0, 3).map((event) => (
-            <li key={event.name + event.time}>
-              <p className="label-xs">{event.impact} impact</p>
-              <p className="mt-0.5 text-sm">{event.name}</p>
-              <p className="num text-xs text-muted-foreground">
-                {new Date(event.time).toLocaleString()}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <div className="mt-6 grid gap-6">
-        {symbols.map((state) => (
-          <a key={state.symbol} href={`/symbol/${state.symbol}`} className="block">
-            <SymbolCard state={state} />
-          </a>
-        ))}
-      </div>
-
-      <section className="mt-10">
-        <div className="flex items-end justify-between gap-4">
+    <main className="w-full px-3 py-5 sm:px-5 lg:px-6">
+      <div className="mx-auto max-w-[1500px]">
+        <header className="console-enter flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
           <div>
-            <p className="label-xs">Useful artefacts</p>
-            <h2 className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">
-              Research library
-            </h2>
+            <p className="label-xs">Market intelligence / Overview</p>
+            <h1 className="mt-2 font-mono text-2xl font-semibold sm:text-3xl">Higher-timeframe context</h1>
+            <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+              Live ICT structure, Power of Three phase, and key levels for NAS100 and XAUUSD.
+            </p>
           </div>
-          <a
-            href="/research"
-            className="rounded-md border border-border bg-secondary px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-secondary-foreground transition-colors hover:bg-accent"
-          >
-            Open brief
-          </a>
-        </div>
+          <div className="flex items-center gap-2 rounded-md border border-border bg-card px-3 py-2">
+            <span className={`size-2 rounded-full ${live ? "bg-bullish" : "bg-warning"}`} aria-hidden />
+            <span className="font-mono text-[10px] uppercase text-muted-foreground">
+              {live ? "Live feed" : "Sample feed"}
+            </span>
+          </div>
+        </header>
 
-        <div className="mt-5 space-y-3">
-          {artefacts.map((artifact) => (
-            <a
-              key={artifact.title}
-              href={artifact.href}
-              target={artifact.href.startsWith("/") ? undefined : "_blank"}
-              rel={artifact.href.startsWith("/") ? undefined : "noreferrer"}
-              className="group flex flex-col gap-2 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/60 hover:bg-secondary/40 sm:flex-row sm:items-center sm:justify-between"
-            >
+        <section className="console-enter mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <Metric icon={Server} label="Feed status" value={live ? "Connected" : "Offline"} tone={live ? "text-bullish" : "text-warning"} />
+          <Metric icon={Activity} label="Bullish markets" value={`${bullishCount} / ${symbols.length}`} tone="text-bullish" />
+          <Metric icon={CircleAlert} label="News mode" value={newsState.news_mode ? "Stand aside" : "Clear"} tone={newsState.news_mode ? "text-bearish" : "text-bullish"} />
+          <Metric icon={CalendarClock} label="Average confidence" value={`${Math.round(averageConfidence * 100)}%`} tone="text-primary" />
+        </section>
+
+        <section className="console-section mt-3 grid gap-3 p-3 lg:grid-cols-[minmax(260px,1fr)_auto] lg:items-end">
+          <div>
+            <label htmlFor="service-url" className="label-xs">Local service address</label>
+            <Input id="service-url" value={draft} onChange={(event) => setDraft(event.target.value)} className="mt-2 font-mono text-xs" placeholder={DEFAULT_URL} />
+          </div>
+          <div className="flex gap-2">
+            <Button className="font-mono text-[10px] uppercase" onClick={() => { localStorage.setItem(STORAGE_KEY, draft); setBaseUrl(draft); }}>
+              <Server /> Connect
+            </Button>
+            <Button variant="outline" size="icon" aria-label="Refresh market data" title="Refresh market data" onClick={() => { bias.refetch(); news.refetch(); }}>
+              <RefreshCw />
+            </Button>
+          </div>
+        </section>
+
+        {!live && ready && (
+          <div className="mt-3 flex gap-3 rounded-md border border-warning/40 bg-warning/10 px-4 py-3 text-sm">
+            <CircleAlert className="mt-0.5 size-4 shrink-0 text-warning" />
+            <p>Sample values are displayed. Start the companion service on your PC, then connect.</p>
+          </div>
+        )}
+
+        <div className="mt-3 grid gap-3 xl:grid-cols-[minmax(0,2fr)_minmax(280px,0.8fr)]">
+          <section className="console-section overflow-hidden">
+            <div className="flex items-center justify-between border-b border-border px-4 py-3">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                  {artifact.type}
-                </p>
-                <h3 className="mt-1 font-mono text-sm font-semibold uppercase tracking-[0.12em] text-foreground">
-                  {artifact.title}
-                </h3>
+                <p className="label-xs">Market map</p>
+                <h2 className="mt-1 font-mono text-sm font-semibold uppercase">Tracked instruments</h2>
               </div>
-              <p className="max-w-2xl text-sm text-muted-foreground">{artifact.summary}</p>
-            </a>
-          ))}
-        </div>
-      </section>
+              <span className="font-mono text-[10px] text-muted-foreground">15M / HTF</span>
+            </div>
+            <div className="grid gap-3 p-3 lg:grid-cols-2">
+              {symbols.map((state) => (
+                <a key={state.symbol} href={`/symbol/${state.symbol}`} className="block min-w-0">
+                  <SymbolCard state={state} />
+                </a>
+              ))}
+            </div>
+          </section>
 
-      <footer className="mt-10 text-xs text-muted-foreground">
-        Context only — no orders are placed from this page.
-      </footer>
+          <aside className="grid content-start gap-3">
+            <section className="console-section overflow-hidden">
+              <div className="border-b border-border px-4 py-3">
+                <p className="label-xs">Event risk</p>
+                <h2 className="mt-1 font-mono text-sm font-semibold uppercase">News mode</h2>
+              </div>
+              <div className="p-4">
+                <p className={`font-mono text-sm font-semibold ${newsState.news_mode ? "text-bearish" : "text-bullish"}`}>
+                  {newsState.news_mode ? "ON — STAND ASIDE" : "OFF — CONDITIONS CLEAR"}
+                </p>
+                <ul className="mt-4 divide-y divide-border border-y border-border">
+                  {newsState.upcoming.slice(0, 3).map((event) => (
+                    <li key={event.name + event.time} className="py-3">
+                      <div className="flex items-center justify-between gap-3">
+                        <p className="text-sm font-medium">{event.name}</p>
+                        <span className="font-mono text-[9px] uppercase text-warning">{event.impact}</span>
+                      </div>
+                      <p className="num mt-1 text-[11px] text-muted-foreground">{new Date(event.time).toLocaleString()}</p>
+                    </li>
+                  ))}
+                </ul>
+                <Button asChild variant="ghost" className="mt-3 w-full justify-between font-mono text-[10px] uppercase">
+                  <a href="/news">Full event view <ArrowRight /></a>
+                </Button>
+              </div>
+            </section>
+
+            <section className="console-section overflow-hidden">
+              <div className="flex items-center gap-2 border-b border-border px-4 py-3">
+                <BookOpen className="size-4 text-primary" />
+                <h2 className="font-mono text-sm font-semibold uppercase">Research desk</h2>
+              </div>
+              <div className="divide-y divide-border">
+                {artefacts.slice(0, 4).map((artifact) => (
+                  <a key={artifact.title} href={artifact.href} className="group block px-4 py-3 transition-colors hover:bg-secondary/50">
+                    <p className="label-xs">{artifact.type}</p>
+                    <div className="mt-1 flex items-center justify-between gap-2">
+                      <p className="text-sm font-medium">{artifact.title}</p>
+                      <ArrowRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+                    </div>
+                  </a>
+                ))}
+              </div>
+              <Button asChild variant="ghost" className="w-full justify-between rounded-none border-t border-border font-mono text-[10px] uppercase">
+                <a href="/research">Open library <ArrowRight /></a>
+              </Button>
+            </section>
+          </aside>
+        </div>
+
+        <footer className="mt-4 border-t border-border py-4 font-mono text-[10px] uppercase text-muted-foreground">
+          Context only — execution remains with your Expert Advisor.
+        </footer>
+      </div>
     </main>
+  );
+}
+
+function Metric({ icon: Icon, label, value, tone }: { icon: typeof Activity; label: string; value: string; tone: string }) {
+  return (
+    <article className="console-section flex min-h-24 items-center justify-between gap-3 p-4">
+      <div>
+        <p className="label-xs">{label}</p>
+        <p className={`mt-2 font-mono text-lg font-semibold ${tone}`}>{value}</p>
+      </div>
+      <span className="flex size-9 items-center justify-center rounded-md border border-border bg-secondary text-muted-foreground">
+        <Icon className="size-4" />
+      </span>
+    </article>
   );
 }
