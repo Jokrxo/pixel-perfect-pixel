@@ -14,7 +14,81 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      journal_trades: {
+        Row: {
+          account_balance: number | null
+          asset_class: string
+          cost: number | null
+          created_at: string
+          duration_minutes: number | null
+          entry_price: number | null
+          exit_price: number | null
+          id: string
+          lots: number | null
+          market_conditions: string | null
+          net_gain: number | null
+          notes: string | null
+          pair: string
+          pct: number | null
+          side: string
+          stop_loss: number | null
+          take_profit: number | null
+          target_stop_note: string | null
+          trade_date: string
+          trade_time: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          account_balance?: number | null
+          asset_class?: string
+          cost?: number | null
+          created_at?: string
+          duration_minutes?: number | null
+          entry_price?: number | null
+          exit_price?: number | null
+          id?: string
+          lots?: number | null
+          market_conditions?: string | null
+          net_gain?: number | null
+          notes?: string | null
+          pair: string
+          pct?: number | null
+          side?: string
+          stop_loss?: number | null
+          take_profit?: number | null
+          target_stop_note?: string | null
+          trade_date?: string
+          trade_time?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          account_balance?: number | null
+          asset_class?: string
+          cost?: number | null
+          created_at?: string
+          duration_minutes?: number | null
+          entry_price?: number | null
+          exit_price?: number | null
+          id?: string
+          lots?: number | null
+          market_conditions?: string | null
+          net_gain?: number | null
+          notes?: string | null
+          pair?: string
+          pct?: number | null
+          side?: string
+          stop_loss?: number | null
+          take_profit?: number | null
+          target_stop_note?: string | null
+          trade_date?: string
+          trade_time?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
