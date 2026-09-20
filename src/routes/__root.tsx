@@ -8,13 +8,18 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import { Activity, PanelLeft } from "lucide-react";
+import { Activity, LogOut, PanelLeft, User } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppSidebar } from "@/components/AppSidebar";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Button } from "@/components/ui/button";
+import { Toaster } from "@/components/ui/sonner";
+import { useSession } from "@/hooks/use-session";
+import { supabase } from "@/integrations/supabase/client";
 
 function NotFoundComponent() {
   return (
@@ -147,14 +152,63 @@ function RootComponent() {
                 Read-only intelligence
               </span>
             </div>
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase text-muted-foreground">
-              <Activity className="size-3.5 text-bullish" />
-              <span>System online</span>
+            <div className="flex items-center gap-3">
+              <span className="hidden items-center gap-2 font-mono text-[10px] uppercase text-muted-foreground sm:flex">
+                <Activity className="size-3.5 text-bullish" />
+                System online
+              </span>
+              <AccountButton />
             </div>
           </header>
           <Outlet />
+          <Toaster />
         </SidebarInset>
       </SidebarProvider>
     </QueryClientProvider>
+  );
+}
+
+function AccountButton() {
+  const { session, loading } = useSession();
+  const router = useRouter();
+  const queryClient = useQueryClient();
+
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      router.invalidate();
+      if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
+    });
+    return () => data.subscription.unsubscribe();
+  }, [router, queryClient]);
+
+  if (loading) return null;
+
+  if (!session) {
+    return (
+      <Button asChild size="sm" className="font-mono text-[10px] uppercase">
+        <Link to="/auth">
+          <User /> Sign in
+        </Link>
+      </Button>
+    );
+  }
+
+  async function handleSignOut() {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    router.navigate({ to: "/auth", replace: true });
+  }
+
+  return (
+    <div className="flex items-center gap-2">
+      <span className="hidden max-w-[180px] truncate font-mono text-[10px] text-muted-foreground sm:inline">
+        {session.user.email}
+      </span>
+      <Button variant="outline" size="sm" className="font-mono text-[10px] uppercase" onClick={handleSignOut}>
+        <LogOut /> Sign out
+      </Button>
+    </div>
   );
 }
