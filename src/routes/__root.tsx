@@ -161,8 +161,54 @@ function RootComponent() {
             </div>
           </header>
           <Outlet />
+          <Toaster />
         </SidebarInset>
       </SidebarProvider>
     </QueryClientProvider>
+  );
+}
+
+function AccountButton() {
+  const { session, loading } = useSession();
+  const router = useRouter();
+  const queryClient = useQueryClient();
+
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      router.invalidate();
+      if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
+    });
+    return () => data.subscription.unsubscribe();
+  }, [router, queryClient]);
+
+  if (loading) return null;
+
+  if (!session) {
+    return (
+      <Button asChild size="sm" className="font-mono text-[10px] uppercase">
+        <Link to="/auth">
+          <User /> Sign in
+        </Link>
+      </Button>
+    );
+  }
+
+  async function handleSignOut() {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    router.navigate({ to: "/auth", replace: true });
+  }
+
+  return (
+    <div className="flex items-center gap-2">
+      <span className="hidden max-w-[180px] truncate font-mono text-[10px] text-muted-foreground sm:inline">
+        {session.user.email}
+      </span>
+      <Button variant="outline" size="sm" className="font-mono text-[10px] uppercase" onClick={handleSignOut}>
+        <LogOut /> Sign out
+      </Button>
+    </div>
   );
 }
