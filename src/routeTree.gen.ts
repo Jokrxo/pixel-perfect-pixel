@@ -10,15 +10,21 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as AuthenticatedJournalRouteImport } from './routes/_authenticated/journal'
 import { Route as SymbolSymbolRouteImport } from './routes/symbol.$symbol'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -41,6 +47,11 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedJournalRoute = AuthenticatedJournalRouteImport.update({
+  id: '/journal',
+  path: '/journal',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const SymbolSymbolRoute = SymbolSymbolRouteImport.update({
   id: '/symbol/$symbol',
   path: '/symbol/$symbol',
@@ -53,6 +64,7 @@ export interface FileRoutesByFullPath {
   '/news': typeof NewsRoute
   '/research': typeof ResearchRoute
   '/settings': typeof SettingsRoute
+  '/journal': typeof AuthenticatedJournalRoute
   '/symbol/$symbol': typeof SymbolSymbolRoute
 }
 export interface FileRoutesByTo {
@@ -61,35 +73,54 @@ export interface FileRoutesByTo {
   '/news': typeof NewsRoute
   '/research': typeof ResearchRoute
   '/settings': typeof SettingsRoute
+  '/journal': typeof AuthenticatedJournalRoute
   '/symbol/$symbol': typeof SymbolSymbolRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/news': typeof NewsRoute
   '/research': typeof ResearchRoute
   '/settings': typeof SettingsRoute
+  '/_authenticated/journal': typeof AuthenticatedJournalRoute
   '/symbol/$symbol': typeof SymbolSymbolRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/auth' | '/news' | '/research' | '/settings' | '/symbol/$symbol'
-  fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/news' | '/research' | '/settings' | '/symbol/$symbol'
-  id:
-    | '__root__'
     | '/'
     | '/auth'
     | '/news'
     | '/research'
     | '/settings'
+    | '/journal'
+    | '/symbol/$symbol'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/'
+    | '/auth'
+    | '/news'
+    | '/research'
+    | '/settings'
+    | '/journal'
+    | '/symbol/$symbol'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/news'
+    | '/research'
+    | '/settings'
+    | '/_authenticated/journal'
     | '/symbol/$symbol'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   NewsRoute: typeof NewsRoute
   ResearchRoute: typeof ResearchRoute
@@ -104,6 +135,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -134,6 +172,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/journal': {
+      id: '/_authenticated/journal'
+      path: '/journal'
+      fullPath: '/journal'
+      preLoaderRoute: typeof AuthenticatedJournalRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/symbol/$symbol': {
       id: '/symbol/$symbol'
       path: '/symbol/$symbol'
@@ -144,8 +189,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedJournalRoute: typeof AuthenticatedJournalRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedJournalRoute: AuthenticatedJournalRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   NewsRoute: NewsRoute,
   ResearchRoute: ResearchRoute,
