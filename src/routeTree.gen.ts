@@ -16,6 +16,7 @@ import { Route as NewsRouteImport } from './routes/news'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as AuthenticatedJournalRouteImport } from './routes/_authenticated/journal'
+import { Route as AuthenticatedRiskRouteImport } from './routes/_authenticated/risk'
 import { Route as SymbolSymbolRouteImport } from './routes/symbol.$symbol'
 
 const IndexRoute = IndexRouteImport.update({
@@ -52,6 +53,11 @@ const AuthenticatedJournalRoute = AuthenticatedJournalRouteImport.update({
   path: '/journal',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedRiskRoute = AuthenticatedRiskRouteImport.update({
+  id: '/risk',
+  path: '/risk',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const SymbolSymbolRoute = SymbolSymbolRouteImport.update({
   id: '/symbol/$symbol',
   path: '/symbol/$symbol',
@@ -65,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/research': typeof ResearchRoute
   '/settings': typeof SettingsRoute
   '/journal': typeof AuthenticatedJournalRoute
+  '/risk': typeof AuthenticatedRiskRoute
   '/symbol/$symbol': typeof SymbolSymbolRoute
 }
 export interface FileRoutesByTo {
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/research': typeof ResearchRoute
   '/settings': typeof SettingsRoute
   '/journal': typeof AuthenticatedJournalRoute
+  '/risk': typeof AuthenticatedRiskRoute
   '/symbol/$symbol': typeof SymbolSymbolRoute
 }
 export interface FileRoutesById {
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/research': typeof ResearchRoute
   '/settings': typeof SettingsRoute
   '/_authenticated/journal': typeof AuthenticatedJournalRoute
+  '/_authenticated/risk': typeof AuthenticatedRiskRoute
   '/symbol/$symbol': typeof SymbolSymbolRoute
 }
 export interface FileRouteTypes {
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
     | '/research'
     | '/settings'
     | '/journal'
+    | '/risk'
     | '/symbol/$symbol'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -105,6 +115,7 @@ export interface FileRouteTypes {
     | '/research'
     | '/settings'
     | '/journal'
+    | '/risk'
     | '/symbol/$symbol'
   id:
     | '__root__'
@@ -115,6 +126,7 @@ export interface FileRouteTypes {
     | '/research'
     | '/settings'
     | '/_authenticated/journal'
+    | '/_authenticated/risk'
     | '/symbol/$symbol'
   fileRoutesById: FileRoutesById
 }
@@ -179,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedJournalRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/risk': {
+      id: '/_authenticated/risk'
+      path: '/risk'
+      fullPath: '/risk'
+      preLoaderRoute: typeof AuthenticatedRiskRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/symbol/$symbol': {
       id: '/symbol/$symbol'
       path: '/symbol/$symbol'
@@ -191,10 +210,12 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedJournalRoute: typeof AuthenticatedJournalRoute
+  AuthenticatedRiskRoute: typeof AuthenticatedRiskRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedJournalRoute: AuthenticatedJournalRoute,
+  AuthenticatedRiskRoute: AuthenticatedRiskRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

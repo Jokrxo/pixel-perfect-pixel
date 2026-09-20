@@ -147,9 +147,12 @@ function RootComponent() {
                 Read-only intelligence
               </span>
             </div>
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase text-muted-foreground">
-              <Activity className="size-3.5 text-bullish" />
-              <span>System online</span>
+            <div className="flex items-center gap-3">
+              <span className="hidden items-center gap-2 font-mono text-[10px] uppercase text-muted-foreground sm:flex">
+                <Activity className="size-3.5 text-bullish" />
+                System online
+              </span>
+              <AccountButton />
             </div>
           </header>
           <Outlet />
