@@ -5,3 +5,8 @@
 - [x] Build web dashboard: bias, Power of Three phase, news mode, key levels for NAS100 + XAUUSD
 - [x] Dashboard connects to the local service URL, with sample data when offline
 - [x] Redesign the interface as a charcoal-and-ember sidebar market console
+- [x] Rebrand accents to the Billionaires Club gold-and-navy journal style
+- [x] Add sign-in (email/password + Google) with saved, private trade records
+- [x] Trading journal: PDF-style entry table, progress stats, equity curve
+- [x] Risk planner: lot size, stop distance, take profit, leverage check
+- [ ] Wire live data/analytics feeds the user will attach next
