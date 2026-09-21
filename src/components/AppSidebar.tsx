@@ -2,9 +2,11 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   BarChart3,
   BookOpen,
+  Calculator,
   CalendarClock,
   CandlestickChart,
   CircleDot,
+  NotebookPen,
   Settings,
 } from "lucide-react";
 
