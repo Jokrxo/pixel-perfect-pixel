@@ -23,7 +23,7 @@ export const Route = createFileRoute("/_authenticated/playbook")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: PlaybookPage;
+  component: PlaybookPage,
 });
 
 function PlaybookPage() {
