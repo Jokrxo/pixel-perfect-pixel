@@ -2,9 +2,11 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   BarChart3,
   BookOpen,
+  Calculator,
   CalendarClock,
   CandlestickChart,
   CircleDot,
+  NotebookPen,
   Settings,
 } from "lucide-react";
 
@@ -25,6 +27,8 @@ import {
 
 const navigation = [
   { label: "Overview", to: "/" as const, icon: BarChart3 },
+  { label: "Journal", to: "/journal" as const, icon: NotebookPen },
+  { label: "Risk planner", to: "/risk" as const, icon: Calculator },
   { label: "News mode", to: "/news" as const, icon: CalendarClock },
   { label: "Research", to: "/research" as const, icon: BookOpen },
   { label: "Settings", to: "/settings" as const, icon: Settings },
