@@ -9,4 +9,5 @@
 - [x] Add sign-in (email/password + Google) with saved, private trade records
 - [x] Trading journal: PDF-style entry table, progress stats, equity curve
 - [x] Risk planner: lot size, stop distance, take profit, leverage check
+- [x] Turn the two Forex e-books into a setup playbook with money rules
 - [ ] Wire live data/analytics feeds the user will attach next
