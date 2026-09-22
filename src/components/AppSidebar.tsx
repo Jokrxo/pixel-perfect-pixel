@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   BarChart3,
   BookOpen,
+  BookOpenCheck,
   Calculator,
   CalendarClock,
   CandlestickChart,
