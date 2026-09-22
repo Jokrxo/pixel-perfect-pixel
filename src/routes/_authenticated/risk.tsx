@@ -186,6 +186,15 @@ function NumField({ label, value, onChange }: { label: string; value: string; on
   );
 }
 
+function Check({ ok, text }: { ok: boolean; text: string }) {
+  return (
+    <li className="flex items-start gap-2 text-sm">
+      <ShieldCheck className={`mt-0.5 size-4 shrink-0 ${ok ? "text-bullish" : "text-bearish"}`} />
+      <span className={ok ? "" : "text-bearish"}>{text}</span>
+    </li>
+  );
+}
+
 function Row({ label, value, emphasis }: { label: string; value: string; emphasis?: boolean }) {
   return (
     <div className="flex items-center justify-between py-3">
