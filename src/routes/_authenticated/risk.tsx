@@ -132,17 +132,34 @@ function RiskPage() {
               <Row label="Position value" value={result.notional.toFixed(2)} />
               <Row label="Effective leverage" value={`${result.leverage.toFixed(1)}×`} />
             </div>
-            <div
-              className={`mt-4 flex gap-3 rounded-md border px-3 py-3 text-sm ${
-                aggressive ? "border-bearish/40 bg-bearish/10" : "border-bullish/30 bg-bullish/10"
-              }`}
-            >
-              <ShieldCheck className={`mt-0.5 size-4 shrink-0 ${aggressive ? "text-bearish" : "text-bullish"}`} />
-              <p>
-                {aggressive
-                  ? "Risking more than 2% per trade. A short losing run will hurt the account badly."
-                  : "Risk is within a sustainable range. Keep the same percentage on every trade."}
-              </p>
+            <div className="mt-4 rounded-md border border-border bg-secondary/40 p-3">
+              <p className="label-xs">Checks from your e-books</p>
+              <ul className="mt-2 grid gap-2">
+                <Check
+                  ok={!aggressive}
+                  text={
+                    aggressive
+                      ? "Risk above 2% of the account — the tutorial says never go past 2%."
+                      : "Risk stays within the 1–2% limit from the Forex tutorial."
+                  }
+                />
+                <Check
+                  ok={Number(rr) >= 2}
+                  text={
+                    Number(rr) >= 2
+                      ? "Reward is at least twice the risk, as the Candlestick Bible requires."
+                      : "Reward is under 2× the risk — the Candlestick Bible says skip the trade."
+                  }
+                />
+                <Check
+                  ok={result.stopDistance > 0}
+                  text={
+                    result.stopDistance > 0
+                      ? "Stop loss is set away from entry, so the lot size is real."
+                      : "Set a stop loss price away from entry before sizing."
+                  }
+                />
+              </ul>
             </div>
             <p className="mt-3 text-xs text-muted-foreground">
               Figures assume a standard contract for the instrument you picked. Always confirm the exact
@@ -166,6 +183,15 @@ function NumField({ label, value, onChange }: { label: string; value: string; on
         className="font-mono text-xs"
       />
     </div>
+  );
+}
+
+function Check({ ok, text }: { ok: boolean; text: string }) {
+  return (
+    <li className="flex items-start gap-2 text-sm">
+      <ShieldCheck className={`mt-0.5 size-4 shrink-0 ${ok ? "text-bullish" : "text-bearish"}`} />
+      <span className={ok ? "" : "text-bearish"}>{text}</span>
+    </li>
   );
 }
 
