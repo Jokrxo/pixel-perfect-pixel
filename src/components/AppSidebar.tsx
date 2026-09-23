@@ -28,6 +28,7 @@ import {
 
 const navigation = [
   { label: "Overview", to: "/" as const, icon: BarChart3 },
+  { label: "Live markets", to: "/live" as const, icon: LineChart },
   { label: "Journal", to: "/journal" as const, icon: NotebookPen },
   { label: "Playbook", to: "/playbook" as const, icon: BookOpenCheck },
   { label: "Risk planner", to: "/risk" as const, icon: Calculator },
