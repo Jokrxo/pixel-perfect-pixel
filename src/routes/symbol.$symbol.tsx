@@ -3,6 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 
 import { SymbolCard } from "@/components/ict/SymbolCard";
+import { TradingViewWidget } from "@/components/market/TradingViewWidget";
+import { tvTicker } from "@/lib/market-symbols";
 import { DEMO_BIAS, type BiasResponse } from "@/lib/ict-types";
 
 const STORAGE_KEY = "ict-companion-url";
@@ -93,6 +95,23 @@ function SymbolPage() {
           </Link>
         </div>
       </header>
+
+      <div className="panel mt-6 overflow-hidden p-0">
+        <TradingViewWidget
+          widget="advanced-chart"
+          height={440}
+          config={{
+            symbol: tvTicker(state.symbol),
+            interval: "15",
+            timezone: "Etc/UTC",
+            theme: "dark",
+            style: "1",
+            locale: "en",
+            allow_symbol_change: false,
+            autosize: true,
+          }}
+        />
+      </div>
 
       <div className="mt-6">
         <SymbolCard state={state} />
