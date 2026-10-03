@@ -49,8 +49,8 @@ function emaSeries(values: number[], period: number): number[] {
 function averageTrueRange(bars: Bar[], period = 14): number {
   const trs: number[] = [];
   for (let i = 1; i < Math.min(bars.length, period + 1); i++) {
-    const b = bars[i];
-    const p = bars[i - 1];
+    const b = bars[i]!;
+    const p = bars[i - 1]!;
     trs.push(Math.max(b.h - b.l, Math.abs(b.h - p.c), Math.abs(b.l - p.c)));
   }
   if (!trs.length) return 0;
@@ -61,8 +61,8 @@ function detectPattern(
   bars: Bar[],
 ): { name: string; side: "long" | "short" } | null {
   if (bars.length < 3) return null;
-  const c = bars[bars.length - 1];
-  const p = bars[bars.length - 2];
+  const c = bars[bars.length - 1]!;
+  const p = bars[bars.length - 2]!;
   const range = c.h - c.l;
   if (range <= 0) return null;
   const body = Math.abs(c.c - c.o);
@@ -117,13 +117,13 @@ async function fetchSeries(providerSymbol: string, apiKey: string): Promise<Bar[
 }
 
 function buildSignal(symbol: string, meta: { label: string }, bars: Bar[]): InstrumentSignal {
-  const last = bars[bars.length - 1];
+  const last = bars[bars.length - 1]!;
   const prev = bars[bars.length - 2] ?? last;
   const closes = bars.map((b) => b.c);
   const ema20 = emaSeries(closes, 20);
   const ema50 = emaSeries(closes, 50);
-  const fast = ema20[ema20.length - 1];
-  const slow = ema50[ema50.length - 1];
+  const fast = ema20[ema20.length - 1] ?? last.c;
+  const slow = ema50[ema50.length - 1] ?? last.c;
   const spread = Math.abs(fast - slow) / (slow || 1);
   const trend: SignalTrend =
     spread < 0.0004 ? "neutral" : fast > slow ? "bullish" : "bearish";
@@ -133,7 +133,9 @@ function buildSignal(symbol: string, meta: { label: string }, bars: Bar[]): Inst
   const pattern = detectPattern(bars);
   const atr = averageTrueRange(bars);
 
-  const aligned = pattern !== null && (trend === "neutral" || trend === pattern.side);
+  const trendMatchesPattern =
+    pattern !== null && (pattern.side === "long" ? trend === "bullish" : trend === "bearish");
+  const aligned = pattern !== null && (trend === "neutral" || trendMatchesPattern);
   const side: SignalSide = aligned ? (pattern!.side as SignalSide) : "none";
 
   let entry: number | null = null;
@@ -191,7 +193,7 @@ export const getSignals = createServerFn({ method: "GET" }).handler(
     );
 
     const signals = settled.map((outcome, i) => {
-      const [symbol, meta] = entries[i];
+      const [symbol, meta] = entries[i]!;
       if (outcome.status !== "fulfilled" || outcome.value.length < 5) {
         return {
           symbol,
