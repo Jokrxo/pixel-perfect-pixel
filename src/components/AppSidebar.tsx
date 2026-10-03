@@ -7,6 +7,7 @@ import {
   CalendarClock,
   CandlestickChart,
   CircleDot,
+  LineChart,
   NotebookPen,
   Settings,
 } from "lucide-react";
