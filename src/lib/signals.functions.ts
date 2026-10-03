@@ -122,8 +122,8 @@ function buildSignal(symbol: string, meta: { label: string }, bars: Bar[]): Inst
   const closes = bars.map((b) => b.c);
   const ema20 = emaSeries(closes, 20);
   const ema50 = emaSeries(closes, 50);
-  const fast = ema20[ema20.length - 1];
-  const slow = ema50[ema50.length - 1];
+  const fast = ema20[ema20.length - 1] ?? last.c;
+  const slow = ema50[ema50.length - 1] ?? last.c;
   const spread = Math.abs(fast - slow) / (slow || 1);
   const trend: SignalTrend =
     spread < 0.0004 ? "neutral" : fast > slow ? "bullish" : "bearish";
@@ -133,7 +133,9 @@ function buildSignal(symbol: string, meta: { label: string }, bars: Bar[]): Inst
   const pattern = detectPattern(bars);
   const atr = averageTrueRange(bars);
 
-  const aligned = pattern !== null && (trend === "neutral" || trend === pattern.side);
+  const trendMatchesPattern =
+    pattern !== null && (pattern.side === "long" ? trend === "bullish" : trend === "bearish");
+  const aligned = pattern !== null && (trend === "neutral" || trendMatchesPattern);
   const side: SignalSide = aligned ? (pattern!.side as SignalSide) : "none";
 
   let entry: number | null = null;
