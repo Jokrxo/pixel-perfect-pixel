@@ -11,4 +11,5 @@
 - [x] Risk planner: lot size, stop distance, take profit, leverage check
 - [x] Turn the two Forex e-books into a setup playbook with money rules
 - [x] Live TradingView charts, ratings, ticker tape and currency map
-- [ ] Computed signals: needs a market data API key (user choice pending)
+- [x] Computed signals via Twelve Data (in-app on Live markets, 5-minute refresh)
+- [ ] Telegram signal alerts (user chose in-app only for now)
