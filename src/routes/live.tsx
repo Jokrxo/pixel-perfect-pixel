@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { TradingViewWidget } from "@/components/market/TradingViewWidget";
+import { SignalsPanel } from "@/components/market/SignalsPanel";
 import { MARKET_SYMBOLS, WATCHLIST } from "@/lib/market-symbols";
 
 export const Route = createFileRoute("/live")({
@@ -84,6 +85,8 @@ function LiveMarkets() {
           }}
         />
       </section>
+
+      <SignalsPanel />
 
       {MARKET_SYMBOLS.map((item) => (
         <section key={item.id} className="mt-8">
