@@ -61,8 +61,8 @@ function detectPattern(
   bars: Bar[],
 ): { name: string; side: "long" | "short" } | null {
   if (bars.length < 3) return null;
-  const c = bars[bars.length - 1];
-  const p = bars[bars.length - 2];
+  const c = bars[bars.length - 1]!;
+  const p = bars[bars.length - 2]!;
   const range = c.h - c.l;
   if (range <= 0) return null;
   const body = Math.abs(c.c - c.o);
