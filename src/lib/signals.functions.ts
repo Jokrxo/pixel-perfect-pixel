@@ -191,7 +191,7 @@ export const getSignals = createServerFn({ method: "GET" }).handler(
     );
 
     const signals = settled.map((outcome, i) => {
-      const [symbol, meta] = entries[i];
+      const [symbol, meta] = entries[i]!;
       if (outcome.status !== "fulfilled" || outcome.value.length < 5) {
         return {
           symbol,
