@@ -117,7 +117,7 @@ async function fetchSeries(providerSymbol: string, apiKey: string): Promise<Bar[
 }
 
 function buildSignal(symbol: string, meta: { label: string }, bars: Bar[]): InstrumentSignal {
-  const last = bars[bars.length - 1];
+  const last = bars[bars.length - 1]!;
   const prev = bars[bars.length - 2] ?? last;
   const closes = bars.map((b) => b.c);
   const ema20 = emaSeries(closes, 20);
