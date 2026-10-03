@@ -49,8 +49,8 @@ function emaSeries(values: number[], period: number): number[] {
 function averageTrueRange(bars: Bar[], period = 14): number {
   const trs: number[] = [];
   for (let i = 1; i < Math.min(bars.length, period + 1); i++) {
-    const b = bars[i];
-    const p = bars[i - 1];
+    const b = bars[i]!;
+    const p = bars[i - 1]!;
     trs.push(Math.max(b.h - b.l, Math.abs(b.h - p.c), Math.abs(b.l - p.c)));
   }
   if (!trs.length) return 0;
