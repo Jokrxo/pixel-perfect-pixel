@@ -117,7 +117,7 @@ function LiveMarkets() {
                 height={460}
                 config={{
                   interval: "15m",
-                  symbol: item.tv,
+                  symbol: item.id === "NAS100" ? "NASDAQ:NDX" : item.tv,
                   showIntervalTabs: true,
                   displayMode: "single",
                   colorTheme: "dark",
