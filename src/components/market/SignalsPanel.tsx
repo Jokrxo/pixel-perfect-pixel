@@ -65,20 +65,26 @@ function SignalCard({ signal }: { signal: InstrumentSignal }) {
               <dd className="font-mono tabular-nums">{fmt(signal.target)}</dd>
             </div>
           </dl>
-          <div className="mt-3 flex gap-2">
-            <Link
-              to="/risk"
-              className="rounded border border-primary/40 bg-primary/10 px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-primary transition-colors hover:bg-primary/20"
-            >
-              Size it
-            </Link>
-            <Link
-              to="/journal"
-              className="rounded border border-border bg-secondary px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-secondary-foreground transition-colors hover:bg-accent"
-            >
-              Log it
-            </Link>
-          </div>
+          {locked ? (
+            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-destructive">
+              Locked by your daily risk guard
+            </p>
+          ) : (
+            <div className="mt-3 flex gap-2">
+              <Link
+                to="/risk"
+                className="rounded border border-primary/40 bg-primary/10 px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-primary transition-colors hover:bg-primary/20"
+              >
+                Size it
+              </Link>
+              <Link
+                to="/checklist"
+                className="rounded border border-border bg-secondary px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-secondary-foreground transition-colors hover:bg-accent"
+              >
+                Pre-trade check
+              </Link>
+            </div>
+          )}
         </div>
       ) : (
         <p className="mt-3 rounded border border-border bg-secondary/50 p-3 text-xs text-muted-foreground">
@@ -103,6 +109,29 @@ export function SignalsPanel() {
     queryFn: () => fetchSignals(),
     refetchInterval: 300_000,
   });
+  const guard = useRiskGuard();
+  const { user } = useSession();
+
+  // Automatically record every setup into the signed-in user's signal history.
+  useEffect(() => {
+    if (!user || !data?.available) return;
+    const rows = data.signals
+      .filter((s) => s.side !== "none" && s.entry !== null && s.stop !== null && s.target !== null)
+      .map((s) => ({
+        user_id: user.id,
+        symbol: s.symbol,
+        side: s.side,
+        pattern: s.pattern,
+        entry: s.entry!,
+        stop: s.stop!,
+        target: s.target!,
+        candle_time: s.asOf,
+      }));
+    if (rows.length)
+      void supabase
+        .from("signal_log")
+        .upsert(rows, { onConflict: "user_id,symbol,side,candle_time", ignoreDuplicates: true });
+  }, [data, user]);
 
   return (
     <section className="mt-8">
