@@ -16,9 +16,12 @@ import { Route as LiveRouteImport } from './routes/live'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as AuthenticatedAnalyticsRouteImport } from './routes/_authenticated/analytics'
+import { Route as AuthenticatedChecklistRouteImport } from './routes/_authenticated/checklist'
 import { Route as AuthenticatedJournalRouteImport } from './routes/_authenticated/journal'
 import { Route as AuthenticatedPlaybookRouteImport } from './routes/_authenticated/playbook'
 import { Route as AuthenticatedRiskRouteImport } from './routes/_authenticated/risk'
+import { Route as AuthenticatedScorecardRouteImport } from './routes/_authenticated/scorecard'
 import { Route as SymbolSymbolRouteImport } from './routes/symbol.$symbol'
 
 const IndexRoute = IndexRouteImport.update({
@@ -55,6 +58,16 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAnalyticsRoute = AuthenticatedAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedChecklistRoute = AuthenticatedChecklistRouteImport.update({
+  id: '/checklist',
+  path: '/checklist',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedJournalRoute = AuthenticatedJournalRouteImport.update({
   id: '/journal',
   path: '/journal',
@@ -70,6 +83,11 @@ const AuthenticatedRiskRoute = AuthenticatedRiskRouteImport.update({
   path: '/risk',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedScorecardRoute = AuthenticatedScorecardRouteImport.update({
+  id: '/scorecard',
+  path: '/scorecard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const SymbolSymbolRoute = SymbolSymbolRouteImport.update({
   id: '/symbol/$symbol',
   path: '/symbol/$symbol',
@@ -83,9 +101,12 @@ export interface FileRoutesByFullPath {
   '/news': typeof NewsRoute
   '/research': typeof ResearchRoute
   '/settings': typeof SettingsRoute
+  '/analytics': typeof AuthenticatedAnalyticsRoute
+  '/checklist': typeof AuthenticatedChecklistRoute
   '/journal': typeof AuthenticatedJournalRoute
   '/playbook': typeof AuthenticatedPlaybookRoute
   '/risk': typeof AuthenticatedRiskRoute
+  '/scorecard': typeof AuthenticatedScorecardRoute
   '/symbol/$symbol': typeof SymbolSymbolRoute
 }
 export interface FileRoutesByTo {
@@ -95,9 +116,12 @@ export interface FileRoutesByTo {
   '/news': typeof NewsRoute
   '/research': typeof ResearchRoute
   '/settings': typeof SettingsRoute
+  '/analytics': typeof AuthenticatedAnalyticsRoute
+  '/checklist': typeof AuthenticatedChecklistRoute
   '/journal': typeof AuthenticatedJournalRoute
   '/playbook': typeof AuthenticatedPlaybookRoute
   '/risk': typeof AuthenticatedRiskRoute
+  '/scorecard': typeof AuthenticatedScorecardRoute
   '/symbol/$symbol': typeof SymbolSymbolRoute
 }
 export interface FileRoutesById {
@@ -109,9 +133,12 @@ export interface FileRoutesById {
   '/news': typeof NewsRoute
   '/research': typeof ResearchRoute
   '/settings': typeof SettingsRoute
+  '/_authenticated/analytics': typeof AuthenticatedAnalyticsRoute
+  '/_authenticated/checklist': typeof AuthenticatedChecklistRoute
   '/_authenticated/journal': typeof AuthenticatedJournalRoute
   '/_authenticated/playbook': typeof AuthenticatedPlaybookRoute
   '/_authenticated/risk': typeof AuthenticatedRiskRoute
+  '/_authenticated/scorecard': typeof AuthenticatedScorecardRoute
   '/symbol/$symbol': typeof SymbolSymbolRoute
 }
 export interface FileRouteTypes {
@@ -123,9 +150,12 @@ export interface FileRouteTypes {
     | '/news'
     | '/research'
     | '/settings'
+    | '/analytics'
+    | '/checklist'
     | '/journal'
     | '/playbook'
     | '/risk'
+    | '/scorecard'
     | '/symbol/$symbol'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -135,9 +165,12 @@ export interface FileRouteTypes {
     | '/news'
     | '/research'
     | '/settings'
+    | '/analytics'
+    | '/checklist'
     | '/journal'
     | '/playbook'
     | '/risk'
+    | '/scorecard'
     | '/symbol/$symbol'
   id:
     | '__root__'
@@ -148,9 +181,12 @@ export interface FileRouteTypes {
     | '/news'
     | '/research'
     | '/settings'
+    | '/_authenticated/analytics'
+    | '/_authenticated/checklist'
     | '/_authenticated/journal'
     | '/_authenticated/playbook'
     | '/_authenticated/risk'
+    | '/_authenticated/scorecard'
     | '/symbol/$symbol'
   fileRoutesById: FileRoutesById
 }
@@ -216,6 +252,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/analytics': {
+      id: '/_authenticated/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof AuthenticatedAnalyticsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/checklist': {
+      id: '/_authenticated/checklist'
+      path: '/checklist'
+      fullPath: '/checklist'
+      preLoaderRoute: typeof AuthenticatedChecklistRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/journal': {
       id: '/_authenticated/journal'
       path: '/journal'
@@ -237,6 +287,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRiskRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/scorecard': {
+      id: '/_authenticated/scorecard'
+      path: '/scorecard'
+      fullPath: '/scorecard'
+      preLoaderRoute: typeof AuthenticatedScorecardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/symbol/$symbol': {
       id: '/symbol/$symbol'
       path: '/symbol/$symbol'
@@ -248,15 +305,21 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAnalyticsRoute: typeof AuthenticatedAnalyticsRoute
+  AuthenticatedChecklistRoute: typeof AuthenticatedChecklistRoute
   AuthenticatedJournalRoute: typeof AuthenticatedJournalRoute
   AuthenticatedPlaybookRoute: typeof AuthenticatedPlaybookRoute
   AuthenticatedRiskRoute: typeof AuthenticatedRiskRoute
+  AuthenticatedScorecardRoute: typeof AuthenticatedScorecardRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAnalyticsRoute: AuthenticatedAnalyticsRoute,
+  AuthenticatedChecklistRoute: AuthenticatedChecklistRoute,
   AuthenticatedJournalRoute: AuthenticatedJournalRoute,
   AuthenticatedPlaybookRoute: AuthenticatedPlaybookRoute,
   AuthenticatedRiskRoute: AuthenticatedRiskRoute,
+  AuthenticatedScorecardRoute: AuthenticatedScorecardRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

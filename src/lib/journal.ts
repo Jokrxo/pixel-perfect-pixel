@@ -20,6 +20,8 @@ export type Trade = {
   duration_minutes: number | null;
   target_stop_note: string | null;
   notes: string | null;
+  setup?: string | null;
+  checklist?: unknown;
 };
 
 export type NewTrade = Omit<Trade, "id">;

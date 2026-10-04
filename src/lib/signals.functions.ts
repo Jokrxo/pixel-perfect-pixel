@@ -95,7 +95,7 @@ function detectPattern(
 async function fetchSeries(providerSymbol: string, apiKey: string): Promise<Bar[]> {
   const url =
     "https://api.twelvedata.com/time_series" +
-    `?symbol=${encodeURIComponent(providerSymbol)}&interval=15min&outputsize=80&apikey=${apiKey}`;
+    `?symbol=${encodeURIComponent(providerSymbol)}&interval=15min&outputsize=80&timezone=UTC&apikey=${apiKey}`;
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Provider returned HTTP ${res.status}`);
   const json = (await res.json()) as {
