@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           account_balance: number | null
           asset_class: string
+          checklist: Json | null
           cost: number | null
           created_at: string
           duration_minutes: number | null
@@ -30,6 +31,7 @@ export type Database = {
           notes: string | null
           pair: string
           pct: number | null
+          setup: string | null
           side: string
           stop_loss: number | null
           take_profit: number | null
@@ -42,6 +44,7 @@ export type Database = {
         Insert: {
           account_balance?: number | null
           asset_class?: string
+          checklist?: Json | null
           cost?: number | null
           created_at?: string
           duration_minutes?: number | null
@@ -54,6 +57,7 @@ export type Database = {
           notes?: string | null
           pair: string
           pct?: number | null
+          setup?: string | null
           side?: string
           stop_loss?: number | null
           take_profit?: number | null
@@ -66,6 +70,7 @@ export type Database = {
         Update: {
           account_balance?: number | null
           asset_class?: string
+          checklist?: Json | null
           cost?: number | null
           created_at?: string
           duration_minutes?: number | null
@@ -78,6 +83,7 @@ export type Database = {
           notes?: string | null
           pair?: string
           pct?: number | null
+          setup?: string | null
           side?: string
           stop_loss?: number | null
           take_profit?: number | null
@@ -85,6 +91,75 @@ export type Database = {
           trade_date?: string
           trade_time?: string | null
           updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      risk_limits: {
+        Row: {
+          max_daily_loss: number | null
+          max_trades_per_day: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          max_daily_loss?: number | null
+          max_trades_per_day?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          max_daily_loss?: number | null
+          max_trades_per_day?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      signal_log: {
+        Row: {
+          candle_time: string | null
+          created_at: string
+          entry: number
+          id: string
+          pattern: string | null
+          resolved_at: string | null
+          resolved_price: number | null
+          side: string
+          status: string
+          stop: number
+          symbol: string
+          target: number
+          user_id: string
+        }
+        Insert: {
+          candle_time?: string | null
+          created_at?: string
+          entry: number
+          id?: string
+          pattern?: string | null
+          resolved_at?: string | null
+          resolved_price?: number | null
+          side: string
+          status?: string
+          stop: number
+          symbol: string
+          target: number
+          user_id?: string
+        }
+        Update: {
+          candle_time?: string | null
+          created_at?: string
+          entry?: number
+          id?: string
+          pattern?: string | null
+          resolved_at?: string | null
+          resolved_price?: number | null
+          side?: string
+          status?: string
+          stop?: number
+          symbol?: string
+          target?: number
           user_id?: string
         }
         Relationships: []
