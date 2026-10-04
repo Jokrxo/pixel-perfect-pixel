@@ -25,11 +25,12 @@ export type SignalsResult = {
 };
 
 /**
- * Twelve Data symbols for our instruments. IXIC (NASDAQ Composite) is the
- * closest free-plan proxy for the US 100 index CFD; gold is native.
+ * Twelve Data symbols for our instruments. The raw US 100 index is not on
+ * Twelve Data's free plan, so we read QQQ — the Nasdaq-100 ETF that tracks
+ * the same basket — and label it clearly as a proxy. Gold is native.
  */
 const PROVIDER_SYMBOLS: Record<string, { provider: string; label: string }> = {
-  NAS100: { provider: "IXIC", label: "US Tech 100 (NASDAQ Composite)" },
+  NAS100: { provider: "QQQ", label: "US Tech 100 — via QQQ ETF proxy" },
   XAUUSD: { provider: "XAU/USD", label: "Gold / US Dollar" },
 };
 
@@ -148,11 +149,15 @@ function buildSignal(symbol: string, meta: { label: string }, bars: Bar[]): Inst
     target = side === "long" ? entry + risk * 2 : entry - risk * 2;
   }
 
-  const reason = aligned
+  const baseReason = aligned
     ? `${pattern!.name} on the 15-minute chart, agreeing with the ${trend} trend from the 20/50 EMAs.`
     : pattern
       ? `${pattern!.name} showing, but it fights the ${trend} trend — wait for agreement.`
       : `No textbook pattern on the latest 15-minute candle; trend reads ${trend}.`;
+  const reason =
+    symbol === "NAS100"
+      ? `${baseReason} Prices are the QQQ ETF, not your NAS100 quote — size the trade from the percentage distance in the risk planner, not these raw levels.`
+      : baseReason;
 
   return {
     symbol,
