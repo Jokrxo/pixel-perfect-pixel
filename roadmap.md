@@ -13,3 +13,7 @@
 - [x] Live TradingView charts, ratings, ticker tape and currency map
 - [x] Computed signals via Twelve Data (in-app on Live markets, 5-minute refresh)
 - [ ] Telegram signal alerts (user chose in-app only for now)
+- [x] Signal history & automatic scorecard
+- [x] Performance analytics (pair, setup, session, weekday, side, drawdown, streaks)
+- [x] Daily risk guard (loss/trade limits lock signal buttons and checklist)
+- [x] Pre-trade checklist that logs to the journal
