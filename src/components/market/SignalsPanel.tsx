@@ -1,7 +1,12 @@
+import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 
+import { RiskGuardBanner } from "@/components/RiskGuardBanner";
+import { supabase } from "@/integrations/supabase/client";
+import { useSession } from "@/hooks/use-session";
+import { useRiskGuard } from "@/lib/risk-guard";
 import { getSignals, type InstrumentSignal, type SignalTrend } from "@/lib/signals.functions";
 
 function trendClass(trend: SignalTrend): string {
@@ -10,7 +15,7 @@ function trendClass(trend: SignalTrend): string {
   return "border-border bg-secondary text-muted-foreground";
 }
 
-function SignalCard({ signal }: { signal: InstrumentSignal }) {
+function SignalCard({ signal, locked }: { signal: InstrumentSignal; locked: boolean }) {
   const hasSetup = signal.side !== "none" && signal.entry !== null;
   const fmt = (value: number | null) =>
     value === null ? "—" : value >= 100 ? value.toFixed(1) : value.toFixed(2);
@@ -156,6 +161,8 @@ export function SignalsPanel() {
         </button>
       </div>
 
+      <RiskGuardBanner />
+
       {isLoading && <p className="panel mt-3 p-4 text-xs text-muted-foreground">Reading the market…</p>}
 
       {!isLoading && data && !data.available && (
@@ -165,7 +172,7 @@ export function SignalsPanel() {
       {!isLoading && data?.available && (
         <div className="mt-3 grid gap-4 md:grid-cols-2">
           {data.signals.map((signal) => (
-            <SignalCard key={signal.symbol} signal={signal} />
+            <SignalCard key={signal.symbol} signal={signal} locked={guard.locked} />
           ))}
         </div>
       )}
