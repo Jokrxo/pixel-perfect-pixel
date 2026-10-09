@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Calculator, ShieldCheck } from "lucide-react";
 
+import { RiskGuardSettings } from "@/components/RiskGuardSettings";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -85,6 +86,7 @@ function RiskPage() {
             </p>
           </div>
         </header>
+        <RiskGuardSettings />
 
         <div className="mt-4 grid gap-3 lg:grid-cols-2">
           <section className="console-section p-4">
