@@ -23,7 +23,7 @@ export type GuideSection = {
 export const GUIDE_TITLE = "Claude Trading Guide";
 
 export const GUIDE_INTRO =
-  "Backtest engine. Leakage detection. Multiple-testing correction. Walk-forward validation. Position sizing. Five years ago that list was a hedge fund job description. Today it is one evening and a language model. But the tool cuts both ways: it removed the skill barrier without removing the discipline barrier, and now that ideas are free, discipline is the entire edge.";
+  "Backtest engine. Leakage detection. Multiple-testing correction. Walk-forward validation. Position sizing. Five years ago that list was a hedge fund job description. Today it's one evening and a language model. But the tool cuts both ways — it removed the skill barrier without removing the discipline barrier, and now that ideas are free, discipline is the entire edge. Here's how to build both halves.";
 
 export const GUIDE_DISCLAIMER =
   "DYOR. Nothing here is financial advice. All code is illustrative — test it yourself before risking capital.";
@@ -52,19 +52,19 @@ export const ROLES: Role[] = [
   {
     id: "statistician",
     name: "Statistician",
-    job: "Corrects for how many things you have tried.",
+    job: "Corrects for how many things you've tried.",
     prompt: "Deflate the Sharpe for N trials.",
   },
   {
     id: "risk",
     name: "Risk",
-    job: "Sizes it so being wrong does not end the account.",
+    job: "Sizes it so being wrong doesn't end the account.",
     prompt: "Size for the path, not the destination.",
   },
 ];
 
 export const ROLES_NOTE =
-  "The mistake is treating the model as a strategy generator. It is five different roles, and the generator is the least important one.";
+  "The mistake is treating the model as a strategy generator. It isn't. It's five different roles, and the generator is the least important one.";
 
 export const GATES: string[] = [
   "The critic finds no leakage",
@@ -72,7 +72,7 @@ export const GATES: string[] = [
   "Out-of-sample performance survives walk-forward",
 ];
 
-export const GATES_NOTE = "Skip any gate and you have built a very fast way to lose money.";
+export const GATES_NOTE = "Skip any gate and you've built a very fast way to lose money.";
 
 export const CRITIC_CHECKS: { id: string; name: string; question: string }[] = [
   {
@@ -171,7 +171,10 @@ whether this is distinguishable from noise.`,
 ];
 
 export const PROMPTS_NOTE =
-  "Generic prompts produce generic garbage. The last one is the one people skip — it is the only one that will ever save you money.";
+  "Generic prompts produce generic garbage. These four are the ones that earn their place.";
+
+export const PROMPTS_FOOTNOTE =
+  "That last one is the one people skip. It's the only one that will ever save you money.";
 
 export const SECTIONS: GuideSection[] = [
   {
@@ -184,11 +187,10 @@ export const SECTIONS: GuideSection[] = [
     code: {
       language: "python",
       filename: "engine.py",
-      code: "import numpy as np\nimport pandas as pd\nfrom dataclasses import dataclass\n\n@dataclass\nclass Config:\n    initial_capital: float = 10_000\n    fee_bps: float = 5.0        # round-trip exchange fee\n    slippage_bps: float = 3.0   # crypto spreads are wider than you think\n    max_leverage: float = 1.0\n    periods_per_year: int = 365 # crypto trades 24/7\n\ndef backtest(prices: pd.Series, signal: pd.Series, cfg: Config):\n    \"\"\"\n    prices: close prices, datetime index\n    signal: target position, -1 to +1, computed from data\n            available AT that timestamp\n    \"\"\"\n    # THE MOST IMPORTANT LINE IN THIS ARTICLE.\n    # You act on the NEXT bar, not the one you just saw.\n    position = signal.shift(1).fillna(0).clip(\n        -cfg.max_leverage, cfg.max_leverage\n    )\n\n    returns = np.log(prices / prices.shift(1)).fillna(0)\n    gross = position * returns\n\n    turnover = position.diff().abs().fillna(0)\n    costs = turnover * (cfg.fee_bps + cfg.slippage_bps) / 1e4\n\n    net = gross - costs\n    equity = cfg.initial_capital * np.exp(net.cumsum())\n\n    return pd.DataFrame({\n        'position': position,\n        'gross': gross,\n        'costs': costs,\n        'net': net,\n        'equity': equity,\n    })\n",
+      code: "import numpy as np\nimport pandas as pd\nfrom dataclasses import dataclass\n\n@dataclass\nclass Config:\n    initial_capital: float = 10_000\n    fee_bps: float = 5.0        # per-side exchange fee, charged on every unit of turnover\n    slippage_bps: float = 3.0   # crypto spreads are wider than you think\n    max_leverage: float = 1.0\n    periods_per_year: int = 365 # crypto trades 24/7\n\ndef backtest(prices: pd.Series, signal: pd.Series, cfg: Config):\n    \"\"\"\n    prices: close prices, datetime index\n    signal: target position, -1 to +1, computed from data\n            available AT that timestamp\n    \"\"\"\n    # THE MOST IMPORTANT LINE IN THIS ARTICLE.\n    # You act on the NEXT bar, not the one you just saw.\n    position = signal.shift(1).fillna(0).clip(\n        -cfg.max_leverage, cfg.max_leverage\n    )\n\n    returns = np.log(prices / prices.shift(1)).fillna(0)\n    gross = position * returns\n\n    turnover = position.diff().abs().fillna(0)\n    costs = turnover * (cfg.fee_bps + cfg.slippage_bps) / 1e4\n\n    net = gross - costs\n    equity = cfg.initial_capital * np.exp(net.cumsum())\n\n    return pd.DataFrame({\n        'position': position,\n        'gross': gross,\n        'costs': costs,\n        'net': net,\n        'equity': equity,\n    })\n",
     },
     takeaways: [
-      "The shift(1) is the difference between a strategy and a fantasy. Without it you are buying at a price you only knew about after the candle closed.",
-      "Every AI-generated backtest the author reviewed that showed a Sharpe above 3 was missing it.",
+      "That shift(1) is the difference between a strategy and a fantasy. Without it you're buying at a price you only knew about after the candle closed. Every AI-generated backtest I've reviewed that showed a Sharpe above 3 was missing it.",
     ],
   },
   {
@@ -196,16 +198,14 @@ export const SECTIONS: GuideSection[] = [
     nav: "2. Metrics",
     title: "Metrics that don't lie",
     kicker: "Step 2",
-    intro:
-      "Return alone tells you nothing. These four tell you whether the thing is tradeable: Sharpe, max drawdown, longest drawdown and Calmar.",
+    intro: "Return alone tells you nothing. These four tell you whether the thing is tradeable.",
     code: {
       language: "python",
       filename: "metrics.py",
-      code: "def metrics(net: pd.Series, cfg: Config):\n    r = net.dropna()\n    if len(r) < 100:\n        return {'error': 'insufficient_data'}\n\n    ann_return = r.mean() * cfg.periods_per_year\n    ann_vol = r.std() * np.sqrt(cfg.periods_per_year)\n    sharpe = ann_return / ann_vol if ann_vol > 0 else 0\n\n    equity = np.exp(r.cumsum())\n    peak = equity.cummax()\n    dd = (equity - peak) / peak\n    max_dd = dd.min()\n\n    # how long you sat underwater — the number that\n    # actually decides whether you'd have held on\n    underwater = (dd < 0).astype(int)\n    longest_dd = underwater.groupby(\n        (underwater != underwater.shift()).cumsum()\n    ).sum().max()\n\n    return {\n        'sharpe': round(sharpe, 2),\n        'ann_return': round(ann_return * 100, 1),\n        'max_drawdown': round(max_dd * 100, 1),\n        'longest_dd_days': int(longest_dd),\n        'calmar': round(ann_return / abs(max_dd), 2) if max_dd else 0,\n        'n_obs': len(r),\n    }\n",
+      code: "def metrics(net: pd.Series, cfg: Config, min_obs: int = 100):\n    r = net.dropna()\n    if len(r) < min_obs:\n        return {'error': 'insufficient_data'}\n\n    ann_return = r.mean() * cfg.periods_per_year\n    ann_vol = r.std() * np.sqrt(cfg.periods_per_year)\n    sharpe = ann_return / ann_vol if ann_vol > 0 else 0\n\n    equity = np.exp(r.cumsum())\n    peak = equity.cummax()\n    dd = (equity - peak) / peak\n    max_dd = dd.min()\n\n    # how long you sat underwater — the number that\n    # actually decides whether you'd have held on\n    underwater = (dd < 0).astype(int)\n    longest_dd = underwater.groupby(\n        (underwater != underwater.shift()).cumsum()\n    ).sum().max()\n\n    return {\n        'sharpe': round(sharpe, 2),\n        'ann_return': round(ann_return * 100, 1),\n        'max_drawdown': round(max_dd * 100, 1),\n        'longest_dd_days': int(longest_dd),\n        'calmar': round(ann_return / abs(max_dd), 2) if max_dd else 0,\n        'n_obs': len(r),\n    }\n",
     },
     takeaways: [
-      "Sharpe above 2 on daily crypto data is a red flag, not a trophy. It usually means leakage. Above 3 means it is certain.",
-      "Longest drawdown is the number that actually decides whether you would have held on.",
+      "Sharpe above 2 on daily crypto data is a red flag, not a trophy. It usually means leakage. Above 3 means it's certain.",
     ],
   },
   {
@@ -213,8 +213,7 @@ export const SECTIONS: GuideSection[] = [
     nav: "3. Critic",
     title: "The critic: eight ways your backtest is lying",
     kicker: "Step 3",
-    intro:
-      "Give the model your code and this exact list. Do it every time. Tick each check as the critic reports it ABSENT.",
+    intro: "Give the model your code and this exact list. Do it every time.",
   },
   {
     id: "multiple-testing",
@@ -222,11 +221,11 @@ export const SECTIONS: GuideSection[] = [
     title: "Multiple testing: the part everyone skips",
     kicker: "Step 4",
     intro:
-      "You tested 80 variations. One had a Sharpe of 1.8. Is it real? Almost certainly not. The expected maximum Sharpe from N random strategies grows with N — test enough noise and the best of it looks brilliant. The correction is from Bailey and López de Prado.",
+      "You tested 80 variations. One had a Sharpe of 1.8. Is it real? Almost certainly not. The expected maximum Sharpe from N random strategies grows with N. Test enough noise and the best of it looks brilliant. The correction, from Bailey and López de Prado:",
     code: {
       language: "python",
       filename: "deflated_sharpe.py",
-      code: "from scipy.stats import norm\n\ndef deflated_sharpe(sharpe, n_trials, n_obs, skew=0.0, kurtosis=3.0):\n    \"\"\"\n    sharpe: annualized Sharpe of your BEST strategy\n    n_trials: how many variations you tested. Be honest.\n    \"\"\"\n    euler = 0.5772156649\n\n    # expected max Sharpe from n_trials of pure noise\n    expected_max = (\n        (1 - euler) * norm.ppf(1 - 1/n_trials)\n        + euler * norm.ppf(1 - 1/(n_trials * np.e))\n    )\n\n    denom = np.sqrt(\n        1 - skew * sharpe + ((kurtosis - 1) / 4) * sharpe**2\n    )\n    dsr = norm.cdf(\n        (sharpe - expected_max) * np.sqrt(n_obs - 1) / denom\n    )\n\n    return {\n        'deflated_sharpe': round(dsr, 3),\n        'expected_max_from_noise': round(expected_max, 2),\n        'verdict': 'PASS' if dsr > 0.95 else 'REJECT',\n    }\n",
+      code: "from scipy.stats import norm\n\n\ndef deflated_sharpe(sharpe, n_trials, n_obs, skew=0.0, kurtosis=3.0,\n                    periods_per_year=365, sharpe_var=None):\n    \"\"\"\n    sharpe: annualized Sharpe of your BEST strategy\n    n_trials: how many variations you tested. Be honest.\n    n_obs: number of return observations behind that Sharpe\n    sharpe_var: variance of per-period Sharpes across your trials\n                (defaults to the pure-noise value, 1 / (n_obs - 1))\n    \"\"\"\n    euler = 0.5772156649\n\n    # the test works in per-period units, so de-annualize first\n    sr = sharpe / np.sqrt(periods_per_year)\n    var = sharpe_var if sharpe_var is not None else 1 / (n_obs - 1)\n\n    # expected max Sharpe from n_trials of pure noise\n    if n_trials < 2:\n        expected_max = 0.0\n    else:\n        expected_max = np.sqrt(var) * (\n            (1 - euler) * norm.ppf(1 - 1/n_trials)\n            + euler * norm.ppf(1 - 1/(n_trials * np.e))\n        )\n\n    denom = np.sqrt(\n        1 - skew * sr + ((kurtosis - 1) / 4) * sr**2\n    )\n    dsr = norm.cdf(\n        (sr - expected_max) * np.sqrt(n_obs - 1) / denom\n    )\n\n    return {\n        'deflated_sharpe': round(dsr, 3),\n        # reported annualized so it compares with your Sharpe\n        'expected_max_from_noise': round(expected_max * np.sqrt(periods_per_year), 2),\n        'verdict': 'PASS' if dsr > 0.95 else 'REJECT',\n    }\n",
     },
     takeaways: [
       "Run it on your best result. Most people discover their winner is indistinguishable from noise, and that discovery is worth more than any strategy they were about to trade.",
@@ -238,16 +237,14 @@ export const SECTIONS: GuideSection[] = [
     nav: "5. Walk-forward",
     title: "Walk-forward: the only test that matters",
     kicker: "Step 5",
-    intro:
-      "One train/test split can be gotten lucky. Walk-forward can't. Optimize on the past, trade the future, roll forward.",
+    intro: "One train/test split can be gotten lucky. Walk-forward can't.",
     code: {
       language: "python",
       filename: "walk_forward.py",
-      code: "def walk_forward(prices, strategy_fn, cfg,\n                 train_days=180, test_days=60):\n    \"\"\"\n    strategy_fn(train_prices) -> fitted params\n    Optimize on the past, trade the future, roll forward.\n    \"\"\"\n    results = []\n    i = 0\n    while i + train_days + test_days <= len(prices):\n        train = prices.iloc[i : i + train_days]\n        test = prices.iloc[i + train_days : i + train_days + test_days]\n\n        params = strategy_fn(train)          # fit on train only\n        signal = params['signal_fn'](test)   # apply to unseen data\n        bt = backtest(test, signal, cfg)\n\n        results.append({\n            'start': test.index[0],\n            **metrics(bt['net'], cfg),\n        })\n        i += test_days\n\n    df = pd.DataFrame(results)\n    return {\n        'folds': df,\n        'mean_sharpe': round(df['sharpe'].mean(), 2),\n        'positive_folds': f\"{(df['sharpe'] > 0).sum()}/{len(df)}\",\n        'worst_fold': round(df['sharpe'].min(), 2),\n    }\n",
+      code: "def walk_forward(prices, strategy_fn, cfg,\n                 train_days=180, test_days=60):\n    \"\"\"\n    strategy_fn(train_prices) -> fitted params\n    Optimize on the past, trade the future, roll forward.\n    \"\"\"\n    results = []\n    i = 0\n    while i + train_days + test_days <= len(prices):\n        train = prices.iloc[i : i + train_days]\n        test = prices.iloc[i + train_days : i + train_days + test_days]\n\n        params = strategy_fn(train)          # fit on train only\n        signal = params['signal_fn'](test)   # apply to unseen data\n        bt = backtest(test, signal, cfg)\n\n        results.append({\n            'start': test.index[0],\n            **metrics(bt['net'], cfg, min_obs=min(30, test_days)),\n        })\n        i += test_days\n\n    df = pd.DataFrame(results)\n    return {\n        'folds': df,\n        'mean_sharpe': round(df['sharpe'].mean(), 2),\n        'positive_folds': f\"{(df['sharpe'] > 0).sum()}/{len(df)}\",\n        'worst_fold': round(df['sharpe'].min(), 2),\n    }\n",
     },
     takeaways: [
-      "Judge a strategy on positive_folds and worst_fold, never on the aggregate.",
-      "A system that made everything in one fold and bled in the rest is a system that got lucky once.",
+      "Judge a strategy on positive_folds and worst_fold, never on the aggregate. A system that made everything in one fold and bled in the rest is a system that got lucky once.",
     ],
   },
   {
@@ -263,8 +260,7 @@ export const SECTIONS: GuideSection[] = [
       code: "def position_size(capital, entry, stop, risk_pct=0.01,\n                  max_position_pct=0.20):\n    \"\"\"\n    risk_pct: fraction of capital lost if the stop hits\n    \"\"\"\n    risk_per_unit = abs(entry - stop)\n    if risk_per_unit == 0:\n        raise ValueError('stop cannot equal entry')\n\n    units = (capital * risk_pct) / risk_per_unit\n    notional = units * entry\n\n    cap = capital * max_position_pct\n    if notional > cap:\n        units = cap / entry\n        notional = cap\n\n    return {\n        'units': round(units, 6),\n        'notional': round(notional, 2),\n        'pct_of_capital': round(notional / capital * 100, 1),\n        'loss_if_stopped': round(units * risk_per_unit, 2),\n    }\n",
     },
     takeaways: [
-      "One percent risk per trade sounds timid until you model twelve losses in a row — which happens to a 45% win rate roughly once a year.",
-      "At 1% you are down about 11% and still trading. At 5% you are down about 46% and need to double just to recover.",
+      "One percent risk per trade sounds timid until you model twelve losses in a row — which happens to a 45% win rate roughly once a year. At 1% you're down 11% and still trading. At 5% you're down 46% and need to double just to recover.",
     ],
   },
   {
@@ -279,16 +275,14 @@ export const SECTIONS: GuideSection[] = [
     nav: "8. Production",
     title: "Production: what runs after you deploy",
     kicker: "Step 8",
-    intro:
-      "A validated strategy is not a finished strategy. It decays. Run this daily and halt when it fires.",
+    intro: "A validated strategy is not a finished strategy. It decays.",
     code: {
       language: "python",
       filename: "health_check.py",
       code: "def health_check(live_returns, backtest_metrics, window=30):\n    \"\"\"Run daily. Halt when it fires.\"\"\"\n    recent = live_returns.tail(window)\n    live_sharpe = (\n        recent.mean() / recent.std() * np.sqrt(365)\n        if recent.std() > 0 else 0\n    )\n\n    equity = np.exp(live_returns.cumsum())\n    dd = (equity.iloc[-1] - equity.cummax().iloc[-1]) / equity.cummax().iloc[-1]\n\n    alerts = []\n    if live_sharpe < backtest_metrics['sharpe'] * 0.5:\n        alerts.append('SHARPE_DECAY')\n    if dd < backtest_metrics['max_drawdown'] / 100 * 1.5:\n        alerts.append('DRAWDOWN_EXCEEDED')\n\n    return {\n        'live_sharpe': round(live_sharpe, 2),\n        'current_dd': round(dd * 100, 1),\n        'alerts': alerts,\n        'action': 'HALT' if alerts else 'CONTINUE',\n    }\n",
     },
     takeaways: [
-      "Decide the kill condition before you deploy, while you are still objective.",
-      "You will not be objective at the moment it triggers.",
+      "Decide the kill condition before you deploy, while you're still objective. You will not be objective at the moment it triggers.",
     ],
   },
 ];
@@ -310,8 +304,26 @@ export const SHORT_VERSION: string[] = [
   "Generation is free now. Validation is the job.",
 ];
 
-export const CODE_NOTES: string[] = [
-  "walk_forward uses 60-day test folds, but metrics() rejects anything under 100 observations — pass a smaller minimum (the bundled toolkit uses min_obs) or every fold comes back empty.",
-  "deflated_sharpe takes an annualized Sharpe but scales by daily observations, and its expected-maximum term assumes unit variance across trials. Treat it as a rough screen, not an exact p-value.",
-  "fee_bps is labelled round-trip but is charged on every unit of turnover, so a true round-trip fee is counted twice. Halve it or treat it as per-side.",
+export type CodeFix = { where: string; problem: string; fix: string };
+
+/** Changes made to the guide's published code. Original text is kept in quant-guide/source/. */
+export const CODE_FIXES: CodeFix[] = [
+  {
+    where: "metrics() / walk_forward()",
+    problem:
+      "walk_forward uses 60-day test folds, but metrics() rejects anything under 100 observations, so every fold came back empty and the run crashed with a KeyError.",
+    fix: "metrics() takes a min_obs argument (default still 100); walk_forward passes min(30, test_days).",
+  },
+  {
+    where: "deflated_sharpe()",
+    problem:
+      "It combined an annualized Sharpe with daily observation counts, and its expected-maximum term assumed unit variance across trials, so the test was far too lenient or too harsh depending on the inputs.",
+    fix: "Works in per-period units (new periods_per_year argument) and scales the expected maximum by the trial variance (new sharpe_var argument, default 1 / (n_obs - 1)). The noise ceiling is reported annualized.",
+  },
+  {
+    where: "Config.fee_bps",
+    problem:
+      "Labelled round-trip, but charged on every unit of turnover (each side), so a true round-trip fee was counted twice.",
+    fix: "Relabelled per-side. Enter half your round-trip fee, or the per-side fee directly.",
+  },
 ];

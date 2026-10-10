@@ -2,8 +2,12 @@
 Quant toolkit — code from the Claude Trading Guide, assembled into one module.
 
 Roles: backtest engine, metrics, deflated Sharpe, walk-forward, position sizing,
-and a live health check. The guide's code is reproduced as published; see
-README.md for caveats. Illustrative only — test before risking capital.
+and a live health check. Illustrative only — test before risking capital.
+
+Fixes versus the guide as published (see README.md):
+  * metrics(): min_obs argument; walk_forward() passes a fold-sized minimum
+  * deflated_sharpe(): works in per-period units, expected max scaled by trial variance
+  * Config.fee_bps relabelled per-side (it is charged on every unit of turnover)
 """
 import numpy as np
 import pandas as pd
@@ -14,7 +18,7 @@ from scipy.stats import norm
 @dataclass
 class Config:
     initial_capital: float = 10_000
-    fee_bps: float = 5.0        # round-trip exchange fee
+    fee_bps: float = 5.0        # per-side exchange fee, charged on every unit of turnover
     slippage_bps: float = 3.0   # crypto spreads are wider than you think
     max_leverage: float = 1.0
     periods_per_year: int = 365 # crypto trades 24/7
@@ -81,29 +85,42 @@ def metrics(net: pd.Series, cfg: Config, min_obs: int = 100):
     }
 
 
-def deflated_sharpe(sharpe, n_trials, n_obs, skew=0.0, kurtosis=3.0):
+
+def deflated_sharpe(sharpe, n_trials, n_obs, skew=0.0, kurtosis=3.0,
+                    periods_per_year=365, sharpe_var=None):
     """
     sharpe: annualized Sharpe of your BEST strategy
     n_trials: how many variations you tested. Be honest.
+    n_obs: number of return observations behind that Sharpe
+    sharpe_var: variance of per-period Sharpes across your trials
+                (defaults to the pure-noise value, 1 / (n_obs - 1))
     """
     euler = 0.5772156649
 
+    # the test works in per-period units, so de-annualize first
+    sr = sharpe / np.sqrt(periods_per_year)
+    var = sharpe_var if sharpe_var is not None else 1 / (n_obs - 1)
+
     # expected max Sharpe from n_trials of pure noise
-    expected_max = (
-        (1 - euler) * norm.ppf(1 - 1/n_trials)
-        + euler * norm.ppf(1 - 1/(n_trials * np.e))
-    )
+    if n_trials < 2:
+        expected_max = 0.0
+    else:
+        expected_max = np.sqrt(var) * (
+            (1 - euler) * norm.ppf(1 - 1/n_trials)
+            + euler * norm.ppf(1 - 1/(n_trials * np.e))
+        )
 
     denom = np.sqrt(
-        1 - skew * sharpe + ((kurtosis - 1) / 4) * sharpe**2
+        1 - skew * sr + ((kurtosis - 1) / 4) * sr**2
     )
     dsr = norm.cdf(
-        (sharpe - expected_max) * np.sqrt(n_obs - 1) / denom
+        (sr - expected_max) * np.sqrt(n_obs - 1) / denom
     )
 
     return {
         'deflated_sharpe': round(dsr, 3),
-        'expected_max_from_noise': round(expected_max, 2),
+        # reported annualized so it compares with your Sharpe
+        'expected_max_from_noise': round(expected_max * np.sqrt(periods_per_year), 2),
         'verdict': 'PASS' if dsr > 0.95 else 'REJECT',
     }
 

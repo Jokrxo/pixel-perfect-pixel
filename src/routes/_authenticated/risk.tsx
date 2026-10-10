@@ -1,8 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Calculator, ShieldCheck } from "lucide-react";
 
 import { RiskGuardSettings } from "@/components/RiskGuardSettings";
+import { StreakStress } from "@/components/quant/StreakStress";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -162,6 +163,19 @@ function RiskPage() {
                   }
                 />
               </ul>
+            </div>
+            <div className="mt-4 rounded-md border border-border bg-secondary/40 p-3">
+              <p className="label-xs">Size for the path · 12 losses in a row</p>
+              <div className="mt-2">
+                <StreakStress riskPct={Number(riskPct) || 0} losses={12} capital={Number(balance) || 10000} />
+              </div>
+              <p className="mt-2 text-xs text-muted-foreground">
+                From the{" "}
+                <Link to="/quant-guide" className="text-primary underline underline-offset-2">
+                  Quant guide
+                </Link>
+                : being right and liquidated pays the same as being wrong.
+              </p>
             </div>
             <p className="mt-3 text-xs text-muted-foreground">
               Figures assume a standard contract for the instrument you picked. Always confirm the exact

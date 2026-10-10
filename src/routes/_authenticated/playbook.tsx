@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { BookOpenCheck, CheckCircle2, Circle, ScrollText } from "lucide-react";
 
@@ -50,6 +50,17 @@ function PlaybookPage() {
             </p>
           </div>
         </header>
+
+        <Link
+          to="/quant-guide"
+          className="mt-4 flex items-center justify-between gap-3 rounded-md border border-primary/30 bg-primary/10 px-4 py-3 text-sm transition-colors hover:bg-primary/15"
+        >
+          <span>
+            Before you trade a setup systematically, validate it: backtest, critic, deflated Sharpe,
+            walk-forward.
+          </span>
+          <span className="shrink-0 font-mono text-[11px] uppercase text-primary">Quant guide →</span>
+        </Link>
 
         <div className="mt-4 grid gap-3 lg:grid-cols-[minmax(220px,0.6fr)_minmax(0,1.4fr)]">
           <section className="console-section overflow-hidden">

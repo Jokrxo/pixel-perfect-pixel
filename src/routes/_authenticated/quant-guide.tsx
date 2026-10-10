@@ -1,11 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { AlertTriangle, Check, CheckCircle2, Circle, Copy, FlaskConical } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { QuantLab } from "@/components/quant/QuantLab";
 import {
   CLOSING,
-  CODE_NOTES,
+  CODE_FIXES,
   CRITIC_CHECKS,
   CRITIC_NOTE,
   CRITIC_PROMPT,
@@ -15,6 +16,7 @@ import {
   GUIDE_INTRO,
   GUIDE_TITLE,
   PROMPTS,
+  PROMPTS_FOOTNOTE,
   ROLES,
   ROLES_NOTE,
   SECTIONS,
@@ -45,6 +47,15 @@ export const Route = createFileRoute("/_authenticated/quant-guide")({
 
 const OVERVIEW_ID = "overview";
 const CLOSING_ID = "summary";
+const LAB_ID = "lab";
+
+/** Sections whose published code was edited — shown as a badge on the code block. */
+const EDITED: Record<string, string> = {
+  engine: "fee_bps relabelled per-side",
+  metrics: "min_obs argument added",
+  "multiple-testing": "per-period units, trial variance",
+  "walk-forward": "passes min_obs to metrics()",
+};
 
 function CopyButton({ text, label }: { text: string; label: string }) {
   const [copied, setCopied] = useState(false);
@@ -67,11 +78,26 @@ function CopyButton({ text, label }: { text: string; label: string }) {
   );
 }
 
-function CodeBlock({ filename, code }: { filename: string; code: string }) {
+function CodeBlock({
+  filename,
+  code,
+  edited,
+}: {
+  filename: string;
+  code: string;
+  edited?: string | undefined;
+}) {
   return (
     <div className="mt-4 overflow-hidden rounded-md border border-border">
       <div className="flex items-center justify-between border-b border-border bg-secondary/60 px-3 py-2">
-        <span className="num text-[11px] text-muted-foreground">{filename}</span>
+        <span className="num flex items-center gap-2 text-[11px] text-muted-foreground">
+          {filename}
+          {edited && (
+            <span className="rounded border border-warning/40 bg-warning/10 px-1.5 py-0.5 text-[10px] uppercase text-warning">
+              Edited: {edited}
+            </span>
+          )}
+        </span>
         <CopyButton text={code} label={`Copy ${filename}`} />
       </div>
       <pre className="num max-h-[560px] overflow-auto bg-background/60 p-4 text-[12px] leading-relaxed">
@@ -221,8 +247,11 @@ function CriticSection({
           })}
         </ul>
 
+        <p className="mt-3 text-xs text-muted-foreground">
+          Tick each check once the critic reports it ABSENT, quoting the line.
+        </p>
         <div
-          className={`mt-4 rounded-md border px-3 py-3 text-sm ${
+          className={`mt-3 rounded-md border px-3 py-3 text-sm ${
             absent === CRITIC_CHECKS.length
               ? "border-bullish/40 bg-bullish/10"
               : "border-warning/40 bg-warning/10"
@@ -257,6 +286,7 @@ function PromptsSection({ section }: { section: GuideSection }) {
           <PromptBlock key={prompt.id} name={prompt.name} text={prompt.text} />
         ))}
       </div>
+      <p className="mt-3 text-sm text-muted-foreground">{PROMPTS_FOOTNOTE}</p>
     </section>
   );
 }
@@ -267,7 +297,22 @@ function CodeSection({ section }: { section: GuideSection }) {
       <p className="label-xs">{section.kicker}</p>
       <h2 className="mt-1 font-mono text-lg font-semibold">{section.title}</h2>
       <p className="mt-2 text-sm text-muted-foreground">{section.intro}</p>
-      {section.code && <CodeBlock filename={section.code.filename} code={section.code.code} />}
+      {section.code && (
+        <CodeBlock
+          filename={section.code.filename}
+          code={section.code.code}
+          edited={EDITED[section.id]}
+        />
+      )}
+      {section.id === "sizing" && (
+        <p className="mt-3 text-sm text-muted-foreground">
+          Stress-test your own risk percentage in the lab, or size a live trade on the{" "}
+          <Link to="/risk" className="text-primary underline underline-offset-2">
+            position planner
+          </Link>
+          .
+        </p>
+      )}
       {section.takeaways && <Takeaways items={section.takeaways} />}
     </section>
   );
@@ -289,13 +334,24 @@ function Summary() {
       <section className="console-section p-4">
         <p className="label-xs">Notes on the code</p>
         <h2 className="mt-1 font-mono text-lg font-semibold">
-          Check these before you trust a result
+          Fixes made to the published samples
         </h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Running the guide&apos;s code end to end exposed three problems. The untouched original is
+          kept in <span className="num">quant-guide/source/</span>.
+        </p>
         <ul className="mt-3 divide-y divide-border border-y border-border">
-          {CODE_NOTES.map((line) => (
-            <li key={line} className="flex gap-3 py-3 text-sm text-muted-foreground">
-              <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" />
-              <span>{line}</span>
+          {CODE_FIXES.map((item) => (
+            <li key={item.where} className="grid gap-1 py-3 text-sm">
+              <span className="num text-[11px] uppercase text-primary">{item.where}</span>
+              <span className="text-muted-foreground">
+                <AlertTriangle className="mr-1.5 inline size-3.5 text-warning" />
+                {item.problem}
+              </span>
+              <span>
+                <Check className="mr-1.5 inline size-3.5 text-bullish" />
+                {item.fix}
+              </span>
             </li>
           ))}
         </ul>
@@ -325,6 +381,7 @@ function QuantGuidePage() {
     () => [
       { id: OVERVIEW_ID, label: "Overview", sub: "Roles and hard gates" },
       ...SECTIONS.map((section) => ({ id: section.id, label: section.nav, sub: section.title })),
+      { id: LAB_ID, label: "Lab", sub: "Interactive calculators" },
       { id: CLOSING_ID, label: "Summary", sub: "The short version" },
     ],
     [],
@@ -341,6 +398,7 @@ function QuantGuidePage() {
         />
       );
     }
+    if (activeId === LAB_ID) return <QuantLab />;
     if (activeId === CLOSING_ID) return <Summary />;
     if (!section) return null;
     if (section.id === "critic") {

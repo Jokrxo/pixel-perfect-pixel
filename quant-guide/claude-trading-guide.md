@@ -1,5 +1,10 @@
 # Claude Trading Guide
 
+> **Edited copy.** Code samples include four fixes to the original: `metrics()` takes `min_obs`
+> (walk-forward folds are smaller than its default 100), `deflated_sharpe()` works in per-period
+> units with the expected maximum scaled by trial variance, and `fee_bps` is labelled per-side.
+> The untouched original is in `source/Claude_Trading_Guide.txt`.
+
 Backtest engine. Leakage detection. Multiple-testing correction. Walk-forward validation. Position sizing.  Five years ago that list was a hedge fund job description. Today it's one evening and a language model.  But the tool cuts both ways — it removed the skill barrier without removing the discipline barrier, and now that ideas are free, discipline is the entire edge. Here's how to build both halves.
 
 ## The architecture
@@ -35,7 +40,7 @@ from dataclasses import dataclass
 @dataclass
 class Config:
     initial_capital: float = 10_000
-    fee_bps: float = 5.0        # round-trip exchange fee
+    fee_bps: float = 5.0        # per-side exchange fee, charged on every unit of turnover
     slippage_bps: float = 3.0   # crypto spreads are wider than you think
     max_leverage: float = 1.0
     periods_per_year: int = 365 # crypto trades 24/7
@@ -77,9 +82,9 @@ That shift(1) is the difference between a strategy and a fantasy. Without it you
 Return alone tells you nothing. These four tell you whether the thing is tradeable.
 
 ```python
-def metrics(net: pd.Series, cfg: Config):
+def metrics(net: pd.Series, cfg: Config, min_obs: int = 100):
     r = net.dropna()
-    if len(r) < 100:
+    if len(r) < min_obs:
         return {'error': 'insufficient_data'}
 
     ann_return = r.mean() * cfg.periods_per_year
@@ -148,29 +153,42 @@ The correction, from Bailey and López de Prado:
 ```python
 from scipy.stats import norm
 
-def deflated_sharpe(sharpe, n_trials, n_obs, skew=0.0, kurtosis=3.0):
+
+def deflated_sharpe(sharpe, n_trials, n_obs, skew=0.0, kurtosis=3.0,
+                    periods_per_year=365, sharpe_var=None):
     """
     sharpe: annualized Sharpe of your BEST strategy
     n_trials: how many variations you tested. Be honest.
+    n_obs: number of return observations behind that Sharpe
+    sharpe_var: variance of per-period Sharpes across your trials
+                (defaults to the pure-noise value, 1 / (n_obs - 1))
     """
     euler = 0.5772156649
 
+    # the test works in per-period units, so de-annualize first
+    sr = sharpe / np.sqrt(periods_per_year)
+    var = sharpe_var if sharpe_var is not None else 1 / (n_obs - 1)
+
     # expected max Sharpe from n_trials of pure noise
-    expected_max = (
-        (1 - euler) * norm.ppf(1 - 1/n_trials)
-        + euler * norm.ppf(1 - 1/(n_trials * np.e))
-    )
+    if n_trials < 2:
+        expected_max = 0.0
+    else:
+        expected_max = np.sqrt(var) * (
+            (1 - euler) * norm.ppf(1 - 1/n_trials)
+            + euler * norm.ppf(1 - 1/(n_trials * np.e))
+        )
 
     denom = np.sqrt(
-        1 - skew * sharpe + ((kurtosis - 1) / 4) * sharpe**2
+        1 - skew * sr + ((kurtosis - 1) / 4) * sr**2
     )
     dsr = norm.cdf(
-        (sharpe - expected_max) * np.sqrt(n_obs - 1) / denom
+        (sr - expected_max) * np.sqrt(n_obs - 1) / denom
     )
 
     return {
         'deflated_sharpe': round(dsr, 3),
-        'expected_max_from_noise': round(expected_max, 2),
+        # reported annualized so it compares with your Sharpe
+        'expected_max_from_noise': round(expected_max * np.sqrt(periods_per_year), 2),
         'verdict': 'PASS' if dsr > 0.95 else 'REJECT',
     }
 ```
@@ -202,7 +220,7 @@ def walk_forward(prices, strategy_fn, cfg,
 
         results.append({
             'start': test.index[0],
-            **metrics(bt['net'], cfg),
+            **metrics(bt['net'], cfg, min_obs=min(30, test_days)),
         })
         i += test_days
 
