@@ -34,6 +34,7 @@ import {
 const navigation = [
   { label: "Overview", to: "/" as const, icon: BarChart3 },
   { label: "Live markets", to: "/live" as const, icon: LineChart },
+  { label: "AI analyst", to: "/analyst" as const, icon: BrainCircuit },
   { label: "Journal", to: "/journal" as const, icon: NotebookPen },
   { label: "Analytics", to: "/analytics" as const, icon: PieChart },
   { label: "Signal scorecard", to: "/scorecard" as const, icon: Target },
