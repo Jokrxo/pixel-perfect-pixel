@@ -20,6 +20,7 @@ import { Route as AuthenticatedAnalyticsRouteImport } from './routes/_authentica
 import { Route as AuthenticatedChecklistRouteImport } from './routes/_authenticated/checklist'
 import { Route as AuthenticatedJournalRouteImport } from './routes/_authenticated/journal'
 import { Route as AuthenticatedPlaybookRouteImport } from './routes/_authenticated/playbook'
+import { Route as AuthenticatedQuantGuideRouteImport } from './routes/_authenticated/quant-guide'
 import { Route as AuthenticatedRiskRouteImport } from './routes/_authenticated/risk'
 import { Route as AuthenticatedScorecardRouteImport } from './routes/_authenticated/scorecard'
 import { Route as SymbolSymbolRouteImport } from './routes/symbol.$symbol'
@@ -78,6 +79,11 @@ const AuthenticatedPlaybookRoute = AuthenticatedPlaybookRouteImport.update({
   path: '/playbook',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedQuantGuideRoute = AuthenticatedQuantGuideRouteImport.update({
+  id: '/quant-guide',
+  path: '/quant-guide',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedRiskRoute = AuthenticatedRiskRouteImport.update({
   id: '/risk',
   path: '/risk',
@@ -105,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/checklist': typeof AuthenticatedChecklistRoute
   '/journal': typeof AuthenticatedJournalRoute
   '/playbook': typeof AuthenticatedPlaybookRoute
+  '/quant-guide': typeof AuthenticatedQuantGuideRoute
   '/risk': typeof AuthenticatedRiskRoute
   '/scorecard': typeof AuthenticatedScorecardRoute
   '/symbol/$symbol': typeof SymbolSymbolRoute
@@ -120,6 +127,7 @@ export interface FileRoutesByTo {
   '/checklist': typeof AuthenticatedChecklistRoute
   '/journal': typeof AuthenticatedJournalRoute
   '/playbook': typeof AuthenticatedPlaybookRoute
+  '/quant-guide': typeof AuthenticatedQuantGuideRoute
   '/risk': typeof AuthenticatedRiskRoute
   '/scorecard': typeof AuthenticatedScorecardRoute
   '/symbol/$symbol': typeof SymbolSymbolRoute
@@ -137,6 +145,7 @@ export interface FileRoutesById {
   '/_authenticated/checklist': typeof AuthenticatedChecklistRoute
   '/_authenticated/journal': typeof AuthenticatedJournalRoute
   '/_authenticated/playbook': typeof AuthenticatedPlaybookRoute
+  '/_authenticated/quant-guide': typeof AuthenticatedQuantGuideRoute
   '/_authenticated/risk': typeof AuthenticatedRiskRoute
   '/_authenticated/scorecard': typeof AuthenticatedScorecardRoute
   '/symbol/$symbol': typeof SymbolSymbolRoute
@@ -154,6 +163,7 @@ export interface FileRouteTypes {
     | '/checklist'
     | '/journal'
     | '/playbook'
+    | '/quant-guide'
     | '/risk'
     | '/scorecard'
     | '/symbol/$symbol'
@@ -169,6 +179,7 @@ export interface FileRouteTypes {
     | '/checklist'
     | '/journal'
     | '/playbook'
+    | '/quant-guide'
     | '/risk'
     | '/scorecard'
     | '/symbol/$symbol'
@@ -185,6 +196,7 @@ export interface FileRouteTypes {
     | '/_authenticated/checklist'
     | '/_authenticated/journal'
     | '/_authenticated/playbook'
+    | '/_authenticated/quant-guide'
     | '/_authenticated/risk'
     | '/_authenticated/scorecard'
     | '/symbol/$symbol'
@@ -280,6 +292,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPlaybookRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/quant-guide': {
+      id: '/_authenticated/quant-guide'
+      path: '/quant-guide'
+      fullPath: '/quant-guide'
+      preLoaderRoute: typeof AuthenticatedQuantGuideRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/risk': {
       id: '/_authenticated/risk'
       path: '/risk'
@@ -309,6 +328,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedChecklistRoute: typeof AuthenticatedChecklistRoute
   AuthenticatedJournalRoute: typeof AuthenticatedJournalRoute
   AuthenticatedPlaybookRoute: typeof AuthenticatedPlaybookRoute
+  AuthenticatedQuantGuideRoute: typeof AuthenticatedQuantGuideRoute
   AuthenticatedRiskRoute: typeof AuthenticatedRiskRoute
   AuthenticatedScorecardRoute: typeof AuthenticatedScorecardRoute
 }
@@ -318,6 +338,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedChecklistRoute: AuthenticatedChecklistRoute,
   AuthenticatedJournalRoute: AuthenticatedJournalRoute,
   AuthenticatedPlaybookRoute: AuthenticatedPlaybookRoute,
+  AuthenticatedQuantGuideRoute: AuthenticatedQuantGuideRoute,
   AuthenticatedRiskRoute: AuthenticatedRiskRoute,
   AuthenticatedScorecardRoute: AuthenticatedScorecardRoute,
 }
