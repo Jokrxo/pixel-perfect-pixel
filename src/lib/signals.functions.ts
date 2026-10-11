@@ -14,6 +14,8 @@ export type InstrumentSignal = {
   entry: number | null;
   stop: number | null;
   target: number | null;
+  /** Average true range (14 bars) in price units — lets the risk gate judge stop width. */
+  atr: number | null;
   reason: string;
   asOf: string | null;
 };
@@ -170,6 +172,7 @@ function buildSignal(symbol: string, meta: { label: string }, bars: Bar[]): Inst
     entry,
     stop,
     target,
+    atr: atr > 0 ? atr : null,
     reason,
     asOf: last.t,
   };
@@ -211,6 +214,7 @@ export const getSignals = createServerFn({ method: "GET" }).handler(
           entry: null,
           stop: null,
           target: null,
+          atr: null,
           reason:
             "Live data unavailable for this instrument right now — check the key's plan coverage.",
           asOf: null,

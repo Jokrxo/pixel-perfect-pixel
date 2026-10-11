@@ -19,6 +19,7 @@ import { Route as ResearchRouteImport } from './routes/research'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as AuthenticatedAnalyticsRouteImport } from './routes/_authenticated/analytics'
 import { Route as AuthenticatedChecklistRouteImport } from './routes/_authenticated/checklist'
+import { Route as AuthenticatedDeskRouteImport } from './routes/_authenticated/desk'
 import { Route as AuthenticatedJournalRouteImport } from './routes/_authenticated/journal'
 import { Route as AuthenticatedPlaybookRouteImport } from './routes/_authenticated/playbook'
 import { Route as AuthenticatedQuantGuideRouteImport } from './routes/_authenticated/quant-guide'
@@ -75,6 +76,11 @@ const AuthenticatedChecklistRoute = AuthenticatedChecklistRouteImport.update({
   path: '/checklist',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedDeskRoute = AuthenticatedDeskRouteImport.update({
+  id: '/desk',
+  path: '/desk',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedJournalRoute = AuthenticatedJournalRouteImport.update({
   id: '/journal',
   path: '/journal',
@@ -116,6 +122,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/analytics': typeof AuthenticatedAnalyticsRoute
   '/checklist': typeof AuthenticatedChecklistRoute
+  '/desk': typeof AuthenticatedDeskRoute
   '/journal': typeof AuthenticatedJournalRoute
   '/playbook': typeof AuthenticatedPlaybookRoute
   '/quant-guide': typeof AuthenticatedQuantGuideRoute
@@ -133,6 +140,7 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/analytics': typeof AuthenticatedAnalyticsRoute
   '/checklist': typeof AuthenticatedChecklistRoute
+  '/desk': typeof AuthenticatedDeskRoute
   '/journal': typeof AuthenticatedJournalRoute
   '/playbook': typeof AuthenticatedPlaybookRoute
   '/quant-guide': typeof AuthenticatedQuantGuideRoute
@@ -152,6 +160,7 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/_authenticated/analytics': typeof AuthenticatedAnalyticsRoute
   '/_authenticated/checklist': typeof AuthenticatedChecklistRoute
+  '/_authenticated/desk': typeof AuthenticatedDeskRoute
   '/_authenticated/journal': typeof AuthenticatedJournalRoute
   '/_authenticated/playbook': typeof AuthenticatedPlaybookRoute
   '/_authenticated/quant-guide': typeof AuthenticatedQuantGuideRoute
@@ -171,6 +180,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/analytics'
     | '/checklist'
+    | '/desk'
     | '/journal'
     | '/playbook'
     | '/quant-guide'
@@ -188,6 +198,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/analytics'
     | '/checklist'
+    | '/desk'
     | '/journal'
     | '/playbook'
     | '/quant-guide'
@@ -206,6 +217,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/_authenticated/analytics'
     | '/_authenticated/checklist'
+    | '/_authenticated/desk'
     | '/_authenticated/journal'
     | '/_authenticated/playbook'
     | '/_authenticated/quant-guide'
@@ -298,6 +310,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedChecklistRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/desk': {
+      id: '/_authenticated/desk'
+      path: '/desk'
+      fullPath: '/desk'
+      preLoaderRoute: typeof AuthenticatedDeskRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/journal': {
       id: '/_authenticated/journal'
       path: '/journal'
@@ -346,6 +365,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAnalyticsRoute: typeof AuthenticatedAnalyticsRoute
   AuthenticatedChecklistRoute: typeof AuthenticatedChecklistRoute
+  AuthenticatedDeskRoute: typeof AuthenticatedDeskRoute
   AuthenticatedJournalRoute: typeof AuthenticatedJournalRoute
   AuthenticatedPlaybookRoute: typeof AuthenticatedPlaybookRoute
   AuthenticatedQuantGuideRoute: typeof AuthenticatedQuantGuideRoute
@@ -356,6 +376,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAnalyticsRoute: AuthenticatedAnalyticsRoute,
   AuthenticatedChecklistRoute: AuthenticatedChecklistRoute,
+  AuthenticatedDeskRoute: AuthenticatedDeskRoute,
   AuthenticatedJournalRoute: AuthenticatedJournalRoute,
   AuthenticatedPlaybookRoute: AuthenticatedPlaybookRoute,
   AuthenticatedQuantGuideRoute: AuthenticatedQuantGuideRoute,
