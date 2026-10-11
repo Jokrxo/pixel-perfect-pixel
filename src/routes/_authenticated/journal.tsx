@@ -139,10 +139,35 @@ function JournalPage() {
               </p>
             </div>
           </div>
-          <Button className="font-mono text-[11px] uppercase" onClick={() => setOpen((v) => !v)}>
-            <Plus /> {open ? "Close form" : "New entry"}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant="outline"
+              className="font-mono text-[11px] uppercase"
+              disabled={coach.isPending}
+              onClick={() => coach.mutate()}
+            >
+              <BrainCircuit /> {coach.isPending ? "Reviewing…" : "AI coach review"}
+            </Button>
+            <Button className="font-mono text-[11px] uppercase" onClick={() => setOpen((v) => !v)}>
+              <Plus /> {open ? "Close form" : "New entry"}
+            </Button>
+          </div>
         </header>
+
+        {review && (
+          <section className="console-section console-enter mt-4 p-4">
+            <div className="flex items-center justify-between gap-2">
+              <p className="label-xs">AI coach — review of your journal</p>
+              <button
+                className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground"
+                onClick={() => setReview(null)}
+              >
+                Dismiss
+              </button>
+            </div>
+            <div className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-foreground">{review}</div>
+          </section>
+        )}
 
         <section className="console-enter mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
           <Stat label="Net result" value={money(stats.totalNet)} tone={stats.totalNet >= 0 ? "text-bullish" : "text-bearish"} />
