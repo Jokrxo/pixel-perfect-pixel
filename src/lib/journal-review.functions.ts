@@ -1,6 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
 
-import { generateText } from "@/lib/ai/gateway.server";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 export type JournalReviewResult =
@@ -67,6 +66,7 @@ export const reviewMyTrades = createServerFn({ method: "POST" })
     ].join("\n");
 
     try {
+      const { generateText } = await import("@/lib/ai/gateway.server");
       const review = await generateText({
         system: SYSTEM_PROMPT,
         prompt: `Here is my journal. Review it.\n\n${brief}`,

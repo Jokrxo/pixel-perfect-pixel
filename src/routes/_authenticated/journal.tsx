@@ -3,13 +3,14 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Area, AreaChart, ResponsiveContainer, Tooltip as ReTooltip, XAxis, YAxis } from "recharts";
 import { toast } from "sonner";
-import { Crown, Plus, Trash2 } from "lucide-react";
+import { BrainCircuit, Crown, Plus, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { deleteTrade, insertTrade, listTrades, summarise, type Trade } from "@/lib/journal";
+import { reviewMyTrades } from "@/lib/journal-review.functions";
 
 export const Route = createFileRoute("/_authenticated/journal")({
   head: () => ({
@@ -108,6 +109,20 @@ function JournalPage() {
     onError: () => toast.error("Could not remove that entry."),
   });
 
+  const [review, setReview] = useState<string | null>(null);
+  const coach = useMutation({
+    mutationFn: () => reviewMyTrades(),
+    onSuccess: (result) => {
+      if (result.available) {
+        setReview(result.review);
+      } else {
+        toast.info(result.reason);
+      }
+    },
+    onError: (error) =>
+      toast.error(error instanceof Error ? error.message : "The coach review failed."),
+  });
+
   return (
     <main className="w-full px-3 py-5 sm:px-5 lg:px-6">
       <div className="mx-auto max-w-[1500px]">
@@ -124,10 +139,35 @@ function JournalPage() {
               </p>
             </div>
           </div>
-          <Button className="font-mono text-[11px] uppercase" onClick={() => setOpen((v) => !v)}>
-            <Plus /> {open ? "Close form" : "New entry"}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant="outline"
+              className="font-mono text-[11px] uppercase"
+              disabled={coach.isPending}
+              onClick={() => coach.mutate()}
+            >
+              <BrainCircuit /> {coach.isPending ? "Reviewing…" : "AI coach review"}
+            </Button>
+            <Button className="font-mono text-[11px] uppercase" onClick={() => setOpen((v) => !v)}>
+              <Plus /> {open ? "Close form" : "New entry"}
+            </Button>
+          </div>
         </header>
+
+        {review && (
+          <section className="console-section console-enter mt-4 p-4">
+            <div className="flex items-center justify-between gap-2">
+              <p className="label-xs">AI coach — review of your journal</p>
+              <button
+                className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground"
+                onClick={() => setReview(null)}
+              >
+                Dismiss
+              </button>
+            </div>
+            <div className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-foreground">{review}</div>
+          </section>
+        )}
 
         <section className="console-enter mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
           <Stat label="Net result" value={money(stats.totalNet)} tone={stats.totalNet >= 0 ? "text-bullish" : "text-bearish"} />

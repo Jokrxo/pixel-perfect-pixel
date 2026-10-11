@@ -17,3 +17,5 @@
 - [x] Performance analytics (pair, setup, session, weekday, side, drawdown, streaks)
 - [x] Daily risk guard (loss/trade limits lock signal buttons and checklist)
 - [x] Pre-trade checklist that logs to the journal
+- [x] AI analyst page: live signals turned into trade plans with approved/watchlist/rejected verdicts
+- [x] AI coach review of the trading journal (signed-in, needs 3+ closed trades)
