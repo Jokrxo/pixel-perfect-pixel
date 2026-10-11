@@ -3,13 +3,14 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Area, AreaChart, ResponsiveContainer, Tooltip as ReTooltip, XAxis, YAxis } from "recharts";
 import { toast } from "sonner";
-import { Crown, Plus, Trash2 } from "lucide-react";
+import { BrainCircuit, Crown, Plus, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { deleteTrade, insertTrade, listTrades, summarise, type Trade } from "@/lib/journal";
+import { reviewMyTrades } from "@/lib/journal-review.functions";
 
 export const Route = createFileRoute("/_authenticated/journal")({
   head: () => ({
@@ -106,6 +107,20 @@ function JournalPage() {
     mutationFn: deleteTrade,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["journal-trades"] }),
     onError: () => toast.error("Could not remove that entry."),
+  });
+
+  const [review, setReview] = useState<string | null>(null);
+  const coach = useMutation({
+    mutationFn: () => reviewMyTrades(),
+    onSuccess: (result) => {
+      if (result.available) {
+        setReview(result.review);
+      } else {
+        toast.info(result.reason);
+      }
+    },
+    onError: (error) =>
+      toast.error(error instanceof Error ? error.message : "The coach review failed."),
   });
 
   return (
