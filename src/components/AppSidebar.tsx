@@ -3,6 +3,7 @@ import {
   BarChart3,
   BookOpen,
   BookOpenCheck,
+  BrainCircuit,
   Calculator,
   CalendarClock,
   CandlestickChart,
