@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 
-import { generateStructured } from "@/lib/ai/gateway.server";
-import { getSignals, type SignalsResult } from "@/lib/signals.functions";
+import { computeSignals, type SignalsResult } from "@/lib/signals.server";
 
 export type TradePlan = {
   symbol: string;
@@ -88,7 +87,7 @@ export const getAiTradePlans = createServerFn({ method: "GET" }).handler(
   async (): Promise<AnalystResult> => {
     if (cache && Date.now() - cache.at < CACHE_MS) return cache.result;
 
-    const signals: SignalsResult = await getSignals();
+    const signals: SignalsResult = await computeSignals();
     if (!signals.available || signals.signals.length === 0) {
       return {
         available: false,
@@ -114,6 +113,7 @@ export const getAiTradePlans = createServerFn({ method: "GET" }).handler(
       .join("\n\n");
 
     try {
+      const { generateStructured } = await import("@/lib/ai/gateway.server");
       const { plans } = await generateStructured<{ plans: TradePlan[] }>({
         system: SYSTEM_PROMPT,
         prompt: `Here are the latest computed signals. Produce one trade plan per symbol.\n\n${marketBrief}`,
