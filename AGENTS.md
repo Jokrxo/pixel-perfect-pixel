@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep analyst display calculations in a browser-safe helper and desk visuals in focused market components, so presentation never changes the signal engine.
+- Render trade maps only from finite, directionally valid plan levels; label them as schematics and distinguish QQQ proxy prices from NAS100 execution prices.
+- Derive account gauges only from authenticated journal records and saved risk limits; never imply broker exposure is connected.

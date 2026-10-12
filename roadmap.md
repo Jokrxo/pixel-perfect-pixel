@@ -19,3 +19,4 @@
 - [x] Pre-trade checklist that logs to the journal
 - [x] AI analyst page: live signals turned into trade plans with approved/watchlist/rejected verdicts
 - [x] AI coach review of the trading journal (signed-in, needs 3+ closed trades)
+- [ ] Analyst displays: decision tracker, entry/SL/TP map, verdict board, journal risk and stop-coverage gauges
