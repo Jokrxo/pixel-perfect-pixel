@@ -32,6 +32,22 @@ export function DecisionTracker({ fetching, available, failed }: { fetching: boo
 
 export const verdictTones = { approved: "text-bullish", watchlist: "text-warning", rejected: "text-bearish" };
 
+export function ValidationRail() {
+  return <section aria-label="Signal validation notes" className="console-section mt-5 p-4">
+    <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 className="label-xs">Before treating a signal as a strategy</h2>
+      <span className="font-mono text-[10px] uppercase text-warning">No proven returns claimed</span>
+    </div>
+    <div className="mt-3 grid gap-x-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="border-t border-border py-3"><p className="font-mono text-xs">01 · Track forward</p><p className="mt-1 text-xs text-muted-foreground">Compare outcomes across more than one market period; a few wins do not establish an edge.</p><Link to="/scorecard" className="mt-2 inline-flex items-center gap-1 text-xs text-primary underline underline-offset-2">Open scorecard</Link></div>
+      <div className="border-t border-border py-3"><p className="font-mono text-xs">02 · Include costs</p><p className="mt-1 text-xs text-muted-foreground">Scorecard candle touches are not broker fills and do not include spread, slippage or commissions.</p></div>
+      <div className="border-t border-border py-3"><p className="font-mono text-xs">03 · Paper test first</p><p className="mt-1 text-xs text-muted-foreground">Verify your rules with a demo account and realistic fills before considering live use; this app does not place orders.</p></div>
+      <div className="border-t border-border py-3"><p className="font-mono text-xs">04 · Keep a hard limit</p><p className="mt-1 text-xs text-muted-foreground">Daily limits here read your journal, not broker positions. They cannot stop a broker order.</p><Link to="/risk" className="mt-2 inline-flex items-center gap-1 text-xs text-primary underline underline-offset-2">Review risk limits</Link></div>
+    </div>
+    <p className="mt-2 border-t border-border pt-3 text-[10px] text-muted-foreground">The signal badge checks rule alignment; it is not evidence that the setup is profitable. LLM commentary is advisory, and trade levels are taken from the candle signal engine.</p>
+  </section>;
+}
+
 export function VerdictBoard({ plans, selected, onSelect }: { plans: TradePlan[]; selected: string | null; onSelect: (symbol: string) => void }) {
   return <section aria-label="Verdict board" className="grid gap-3 md:grid-cols-3">
     {(["approved", "watchlist", "rejected"] as const).map(verdict => {

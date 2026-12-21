@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 
 import { computeSignals, type SignalsResult } from "@/lib/signals.server";
+import { groundPlanInSignal } from "@/lib/trade-display";
 
 export type TradePlan = {
   symbol: string;
@@ -121,11 +122,28 @@ export const getAiTradePlans = createServerFn({ method: "GET" }).handler(
         schemaName: "trade_plans",
       });
 
+      const planBySymbol = new Map(plans.map((plan) => [plan.symbol, plan]));
+      const groundedPlans = signals.signals.map((signal) => {
+        const aiPlan = planBySymbol.get(signal.symbol) ?? {
+          symbol: signal.symbol,
+          verdict: "rejected" as const,
+          bias: signal.trend,
+          summary: "The AI commentary was unavailable; levels and status use the deterministic signal engine only.",
+          setup: signal.pattern,
+          entry: signal.entry,
+          stop: signal.stop,
+          target: signal.target,
+          riskNote: "Do not treat this instrument as an actionable trade without a complete review.",
+          reasoning: "No AI commentary was returned for this instrument.",
+        };
+        return groundPlanInSignal(aiPlan, signal);
+      });
+
       const result: AnalystResult = {
         available: true,
         reason: null,
         generatedAt: new Date().toISOString(),
-        plans,
+        plans: groundedPlans,
       };
       cache = { at: Date.now(), result };
       return result;

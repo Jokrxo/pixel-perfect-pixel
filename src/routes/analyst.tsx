@@ -4,10 +4,10 @@ import { useState } from "react";
 import { BrainCircuit, CheckCircle2, Eye, RefreshCw, ShieldAlert, XCircle, ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { AccountRiskDisplays, DecisionTracker, TradeLevelChart, VerdictBoard } from "@/components/market/AnalystDisplays";
+import { AccountRiskDisplays, DecisionTracker, TradeLevelChart, ValidationRail, VerdictBoard } from "@/components/market/AnalystDisplays";
 import { getAiTradePlans, type TradePlan } from "@/lib/analyst.functions";
 import { useRiskGuard } from "@/lib/risk-guard";
-import { planGeometry } from "@/lib/trade-display";
+import { canProceedWithPlan, planGeometry } from "@/lib/trade-display";
 
 export const Route = createFileRoute("/analyst")({
   head: () => ({
@@ -64,7 +64,7 @@ function AnalystPage() {
   const verdict = active ? verdictStyle[active.verdict] : null;
   const VerdictIcon = verdict?.icon ?? Eye;
   const validLevels = active ? planGeometry(active) : null;
-  const canProceed = active?.verdict === "approved" && validLevels !== null && validLevels.rr >= 2 && guard.ready && !guard.locked;
+  const canProceed = active ? canProceedWithPlan(active, guard) : false;
 
   return (
     <main className="w-full px-3 py-5 sm:px-5 lg:px-6">
@@ -122,6 +122,7 @@ function AnalystPage() {
               Educational context, not financial advice. The analyst applies fixed rules to live data so every
               chart gets the same review — your own confirmation and your EA stay in charge of execution.
             </p>
+            <ValidationRail />
           </>
         )}
         <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
