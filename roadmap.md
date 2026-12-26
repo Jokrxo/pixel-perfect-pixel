@@ -21,3 +21,4 @@
 - [x] AI coach review of the trading journal (signed-in, needs 3+ closed trades)
 - [ ] Analyst displays: decision tracker, entry/SL/TP map, verdict board, journal risk and stop-coverage gauges
 - [ ] Review Quantt AI trading-bot guide for relevant, evidence-backed ideas; keep any new bot behavior read-only and risk-controlled
+- [ ] Review uploaded multi-agent trading-team guides and integrate appropriate human-reviewed, read-only workflows
