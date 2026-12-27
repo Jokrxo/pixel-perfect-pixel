@@ -22,3 +22,5 @@
 - [ ] Analyst displays: decision tracker, entry/SL/TP map, verdict board, journal risk and stop-coverage gauges
 - [ ] Review Quantt AI trading-bot guide for relevant, evidence-backed ideas; keep any new bot behavior read-only and risk-controlled
 - [ ] Review uploaded multi-agent trading-team guides and integrate appropriate human-reviewed, read-only workflows
+- [ ] Keep ThinkTrader as the only future broker target; execution remains disabled until ThinkMarkets confirms an official authorized interface
+- [ ] Add a 30-minute maximum age for 15-minute signal candles; fail closed on stale or missing timestamps
