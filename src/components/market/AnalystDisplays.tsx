@@ -6,9 +6,9 @@ import { useSession } from "@/hooks/use-session";
 import { listTrades } from "@/lib/journal";
 import { useRiskGuard } from "@/lib/risk-guard";
 import type { TradePlan } from "@/lib/analyst.functions";
-import { planGeometry } from "@/lib/trade-display";
+import { candleFreshness, planGeometry } from "@/lib/trade-display";
 
-export function DecisionTracker({ fetching, available, failed }: { fetching: boolean; available: boolean; failed: boolean }) {
+export function DecisionTracker({ fetching, available, failed, blocked = false }: { fetching: boolean; available: boolean; failed: boolean; blocked?: boolean }) {
   const steps = [
     { label: "Market scan", icon: ScanLine },
     { label: "Setup review", icon: Activity },
@@ -18,13 +18,13 @@ export function DecisionTracker({ fetching, available, failed }: { fetching: boo
   return <section aria-label="Scan to decision" className="my-5 border-y border-border py-4">
     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
       <h2 className="label-xs">Decision pipeline</h2>
-      <span role="status" className="font-mono text-xs text-muted-foreground">{fetching ? "Analysis in progress" : available ? "Review complete" : failed ? "Unavailable · retry analysis" : "Awaiting market data"}</span>
+      <span role="status" className="font-mono text-xs text-muted-foreground">{fetching ? "Analysis in progress" : blocked ? "Blocked · stale snapshot" : available ? "Review complete" : failed ? "Unavailable · retry analysis" : "Awaiting market data"}</span>
     </div>
     <ol className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {steps.map(({ label, icon: Icon }, i) => <li key={label} className="flex min-w-0 items-center gap-2 border-l-2 border-border pl-3">
         <Icon className={`size-4 shrink-0 ${available && !fetching ? "text-primary" : "text-muted-foreground"}`} />
-        <div className="min-w-0"><p className="font-mono text-xs">{label}</p><p className="mt-1 text-[10px] text-muted-foreground">0{i + 1} / {available && !fetching ? "Completed" : fetching ? "Processing" : "Pending"}</p></div>
-        {available && !fetching && <Check className="ml-auto size-3 shrink-0 text-bullish" />}
+        <div className="min-w-0"><p className="font-mono text-xs">{label}</p><p className="mt-1 text-[10px] text-muted-foreground">0{i + 1} / {fetching ? "Processing" : blocked ? (i === 0 ? "Stale data" : "Blocked") : available ? "Completed" : "Pending"}</p></div>
+        {available && !fetching && !blocked && <Check className="ml-auto size-3 shrink-0 text-bullish" />}
       </li>)}
     </ol>
   </section>;
@@ -65,6 +65,10 @@ export function VerdictBoard({ plans, selected, onSelect }: { plans: TradePlan[]
 const format = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 2 });
 
 export function TradeLevelChart({ plan }: { plan: TradePlan }) {
+  const freshness = candleFreshness(plan.marketAsOf);
+  if (!freshness.fresh) return <section aria-label="Trade level map" className="flex min-h-64 flex-col items-center justify-center border-y border-border px-4 py-8 text-center">
+    <Target className="mb-3 size-6 text-warning" /><h2 className="font-mono text-sm">Stale candle data · map withheld</h2><p className="mt-2 max-w-md text-xs text-muted-foreground">{freshness.reason} Refresh market data; these prices are not current trade levels.</p>
+  </section>;
   const g = planGeometry(plan);
   if (!g) return <section aria-label="Trade level map" className="flex min-h-64 flex-col items-center justify-center border-y border-border px-4 py-8 text-center">
     <Target className="mb-3 size-6 text-muted-foreground" /><h2 className="font-mono text-sm">No valid trade levels</h2><p className="mt-2 max-w-md text-xs text-muted-foreground">Entry, stop and target must form a valid long or short plan. No trade map is drawn for this review.</p>

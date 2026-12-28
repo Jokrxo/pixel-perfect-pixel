@@ -12,6 +12,7 @@ export type TradePlan = {
   entry: number | null;
   stop: number | null;
   target: number | null;
+  marketAsOf?: string | null;
   riskNote: string;
   reasoning: string;
 };
