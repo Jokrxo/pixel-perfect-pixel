@@ -1,0 +1,22 @@
+{
+  "symbol": "XAUUSD",
+  "account_type": "TEST FIXTURE - NOT REAL BROKER DATA",
+  "captured_utc": "2026-12-31T00:00:00Z",
+  "captured_by": "test-suite",
+  "fields": {
+    "contract_size_oz":         { "v4_assumption": 100.0, "actual": 100.0 },
+    "digits":                   { "v4_assumption": 2,     "actual": 2 },
+    "point_size":               { "v4_assumption": 0.01,  "actual": 0.01 },
+    "volume_step_lot":          { "v4_assumption": 0.01,  "actual": 0.01 },
+    "min_lot":                  { "v4_assumption": 0.01,  "actual": 0.01 },
+    "max_lot":                  { "v4_assumption": 100.0, "actual": 100.0 },
+    "spread_typical_points":    { "v4_assumption": 25.0,  "actual": 35.0 },
+    "spread_peak_points":       { "v4_assumption": null,  "actual": 80.0 },
+    "swap_long_points":         { "v4_assumption": -30.0, "actual": -32.5 },
+    "swap_short_points":        { "v4_assumption": 10.0,  "actual": 8.0 },
+    "swap_3day_day":            { "v4_assumption": "unknown", "actual": "WED" },
+    "rollover_hour_utc":        { "v4_assumption": 22,    "actual": 22 },
+    "commission_per_lot_side_usd": { "v4_assumption": 3.50, "actual": 3.50 },
+    "stops_level_points":       { "v4_assumption": null,  "actual": 30.0 }
+  }
+}
