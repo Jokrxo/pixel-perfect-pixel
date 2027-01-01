@@ -3,7 +3,8 @@
 Appends one JSONL row per lifecycle event to
 `data/forward_test/forward_test_log.jsonl`. This is the baseline against
 which ticket fills, slippage, realised costs, skips and drawdown are
-compared to the v4 backtest expectations.
+compared to the locked preregistration's backtest expectations (v5 as of
+Day-1 clock start).
 
 GUARD: refuses to write unless EXECUTION_MODE is 'simulation' or 'demo'
 AND LIVE_TRADING_ENABLED=false. There is no live path; this guard keeps
@@ -31,10 +32,11 @@ OPTIONAL_FIELDS = {
     "side", "signal_id", "strategy", "planned_entry", "stop_loss", "take_profit",
     "volume_lots", "fill_price", "fill_time_utc", "broker_ref",
     "slippage_points", "commission_usd", "swap_usd", "realised_pnl",
+    "observed_spread_points",
     "skip_reason",          # "position_overlap" | "below_min_lot" | "risk_rejected"
     "broker_stop_confirmed", # True required for FILL_CONFIRMED; False -> UNPROTECTED
     "equity", "balance", "drawdown_pct",
-    "vs_v4_expectancy_r", "note",
+    "vs_prereg_expectancy_r", "vs_v4_expectancy_r", "note",  # vs_v4_* kept for back-compat
     "entered_by",           # human attribution — mandatory for confirmations
 }
 

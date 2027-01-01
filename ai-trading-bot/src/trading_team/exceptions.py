@@ -39,3 +39,16 @@ class UncertainStateError(TradingTeamError):
 
 class UnprotectedPositionError(TradingTeamError):
     """A confirmed position lacks a broker-side stop. Blocks new tickets."""
+
+
+class AdvisoryRefused(TradingTeamError):
+    """Phase 2 advisory path refused: advisory flag off, execution
+    attempted, or guards not satisfied. Fail-closed; recorded."""
+
+
+class LLMRateLimited(LLMUnavailable):
+    """Provider returned 429 / quota exceeded."""
+
+
+class LLMTimeout(LLMUnavailable):
+    """Provider call exceeded the configured timeout."""
