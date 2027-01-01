@@ -28,6 +28,8 @@ class Settings:
     database_url: str | None
     api_daily_cap_usd: float | None
     api_phase_cap_usd: float | None
+    phase2_advisory_enabled: bool
+    phase2_execution_override: bool
 
     @property
     def llm_enabled(self) -> bool:
@@ -49,4 +51,6 @@ def get_settings() -> Settings:
         database_url=os.environ.get("DATABASE_URL") or None,
         api_daily_cap_usd=_f("API_DAILY_CAP_USD"),
         api_phase_cap_usd=_f("API_PHASE_CAP_USD"),
+        phase2_advisory_enabled=os.environ.get("PHASE2_ADVISORY_ENABLED", "false").lower() == "true",
+        phase2_execution_override=os.environ.get("PHASE2_EXECUTION_OVERRIDE", "false").lower() == "true",
     )
