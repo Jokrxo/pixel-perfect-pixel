@@ -1,0 +1,84 @@
+{
+  "identification": {
+    "version": "phase0-v2.2-baseline-4",
+    "date_completed_utc": "2026-12-31T12:00:00Z",
+    "completed_by": "Luthando Zulu",
+    "status": "LOCKED",
+    "version_hash": "0e019098902b9a2d43519e04330b144557ede566365e1460a6340b1d58c2a5be",
+    "amended_by": "Devin",
+    "amendment_note": "v3->v4 (2026-12-31, at user direction): EURUSD removed from active evaluation scope (v3 verdict STOP: -0.088R, PF 0.865, 24.1% maxDD); XAUUSD remains the sole candidate. XAUUSD costs re-modelled to ThinkZero-aligned assumptions: commission_per_lot_side 3.50 USD (=7.00 round-turn per 1.0 lot, 0.07 round-turn at 0.01 lot), spread 25 pts, slippage 1 pt, swaps -30/+10 pts. All cost values are PRE-MT5-VERIFICATION assumptions pending demo Symbol Properties confirmation (D-07). No thresholds, hypothesis, ranges or search-space values changed. v2 and v3 preserved untouched. version_hash is sha256 of this file's bytes with the version_hash field emptied."
+  },
+  "strategy": {
+    "hypothesis": "Labelled baseline check: breakout/trend-following rules-only sanity test pending authorized H1+ CSVs.",
+    "edge_persistence": "Pending real-data validation; baseline gate test only (no live or certified edge claimed).",
+    "instruments": [
+      "XAUUSD"
+    ],
+    "timeframe": "H1",
+    "entry_rule": "Enter on H1 close beyond prior N-bar range in direction of regime filter.",
+    "exit_rule": "Exit at target R multiple, opposite signal, or session close.",
+    "stop_loss_rule": "ATR-based stop loss; conservative both-hit => stop.",
+    "trade_management": "Fixed initial risk; no averaging down.",
+    "max_holding_time": "48H",
+    "session_filter": "London/NY overlap UTC",
+    "expected_trade_frequency": "Low-to-moderate H1 signals",
+    "strategy_key": "baseline_donchian_breakout"
+  },
+  "data": {
+    "source": "Strategy Builder Professional (Premium) - H1 CSV export (UTC-aligned)",
+    "permission_confirmed": "Y",
+    "in_sample_range": "2024-01-01T00:00:00Z/2025-06-30T23:59:59Z",
+    "out_of_sample_range": "2025-07-01T00:00:00Z/2026-06-30T23:59:59Z",
+    "point_in_time": "true",
+    "timezone_note": "All timestamps UTC."
+  },
+  "costs": {
+    "rollover_hour_utc": 22,
+    "XAUUSD": {
+      "spread_points": 25.0,
+      "commission_per_lot_side": "3.50",
+      "slippage_points": 1.0,
+      "swap_points_long": "-30.0",
+      "swap_points_short": "10.0",
+      "quote_to_usd": 1.0,
+      "note": "PRE-MT5-VERIFICATION ThinkZero-aligned assumption: USD 3.50/lot/side (=7.00 round-turn). Pending demo Symbol Properties: contract size 100 oz, min lot 0.01, digits, swaps."
+    }
+  },
+  "sizing": {
+    "risk_per_trade": 0.005
+  },
+  "search_space": {
+    "parameters": {
+      "lookback": [
+        20,
+        40
+      ],
+      "atr_mult": [
+        1.5,
+        2.0
+      ]
+    },
+    "total_combinations": 4,
+    "fixed_parameters": {
+      "timeframe": "H1",
+      "risk_per_trade_pct": 0.5
+    }
+  },
+  "thresholds": {
+    "min_expectancy_r": 0.05,
+    "min_profit_factor": 1.15,
+    "max_drawdown_pct": 15.0,
+    "min_oos_trades": 30,
+    "min_oos_windows_profitable_pct": 60.0,
+    "decision_rule": "If any threshold is not met, the verdict is STOP."
+  },
+  "walkforward": {
+    "in_sample_days": 180,
+    "oos_days": 60,
+    "step_days": 60
+  },
+  "signoff": {
+    "name": "Luthando Zulu",
+    "date_locked_utc": "2026-12-31T12:00:00Z"
+  }
+}

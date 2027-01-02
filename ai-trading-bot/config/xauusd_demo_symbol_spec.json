@@ -1,0 +1,71 @@
+{
+  "_instructions": [
+    "Copy to xauusd_demo_symbol_spec.json and fill 'actual' values from",
+    "MT5 -> Market Watch -> XAUUSD -> Specification on the ThinkMarkets",
+    "DEMO account. Then run:",
+    "  PYTHONPATH=src .venv/Scripts/python -m trading_team.demo_parity --spec config/xauusd_demo_symbol_spec.json",
+    "Any 'actual' left blank is reported as UNVERIFIED (fail-closed)."
+  ],
+  "symbol": "XAUUSD",
+  "account_type": "CFD Live demo (commission-free, ZAR account)",
+  "captured_utc": "2026-12-31T16:05:01Z",
+  "captured_by": "Luthando Zulu (MT5 ThinkMarkets Demo)",
+  "fields": {
+    "contract_size_oz": {
+      "v4_assumption": 100.0,
+      "actual": 100
+    },
+    "digits": {
+      "v4_assumption": 2,
+      "actual": 2
+    },
+    "point_size": {
+      "v4_assumption": 0.01,
+      "actual": 0.01
+    },
+    "volume_step_lot": {
+      "v4_assumption": 0.01,
+      "actual": 0.01
+    },
+    "min_lot": {
+      "v4_assumption": 0.01,
+      "actual": 0.01
+    },
+    "max_lot": {
+      "v4_assumption": 100.0,
+      "actual": 100
+    },
+    "spread_typical_points": {
+      "v4_assumption": 25.0,
+      "actual": 20
+    },
+    "spread_peak_points": {
+      "v4_assumption": null,
+      "actual": 21
+    },
+    "swap_long_points": {
+      "v4_assumption": -30.0,
+      "actual": -12.6
+    },
+    "swap_short_points": {
+      "v4_assumption": 10.0,
+      "actual": -4.6
+    },
+    "swap_3day_day": {
+      "v4_assumption": "unknown",
+      "actual": "Wednesday"
+    },
+    "rollover_hour_utc": {
+      "v4_assumption": 22,
+      "actual": 22
+    },
+    "commission_per_lot_side_usd": {
+      "v4_assumption": 3.5,
+      "actual": 0
+    },
+    "stops_level_points": {
+      "v4_assumption": null,
+      "actual": 0
+    }
+  }
+}
