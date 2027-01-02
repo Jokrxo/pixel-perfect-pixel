@@ -1,3 +1,0 @@
-# Operator drops (statements/CSV exports) stay local — never committed.
-*
-!.gitignore

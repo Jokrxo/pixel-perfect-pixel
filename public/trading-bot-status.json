@@ -1,0 +1,46 @@
+{
+  "generated_utc": "2027-01-02T12:57:21+00:00",
+  "commit": "6afe207",
+  "accuracy_audit_verdict": "NO-GO / PENDING",
+  "fill_confirmed": 0,
+  "unprotected_fills": 0,
+  "real_advisory_rows_valid": 8,
+  "spread_rows_observed": 0,
+  "rollover_over_peak_21pt": 0,
+  "go_live_preflight": "NO-GO",
+  "preflight_items": [
+    {
+      "id": "demo_fills",
+      "ok": false,
+      "detail": "FILL_CONFIRMED=0 (need >=10), UNPROTECTED=0 (need 0, with fills present)"
+    },
+    {
+      "id": "rollover_spreads",
+      "ok": false,
+      "detail": "spread rows=0, rollover over-21pt=0"
+    },
+    {
+      "id": "real_advisory",
+      "ok": true,
+      "detail": "valid real-provider advisory rows=8 (need >=5)"
+    },
+    {
+      "id": "mt5_live_account",
+      "ok": false,
+      "detail": "mt5.initialize() failed: (-6, 'Terminal: Authorization failed')"
+    },
+    {
+      "id": "operator_confirmed",
+      "ok": false,
+      "detail": "unset \u2014 operator must set it out-of-band after reviewing this report"
+    }
+  ],
+  "mt5_state": "demo-only / no REAL account attached",
+  "tests_collected": 96,
+  "api_spend": {
+    "total_usd": "0.008162",
+    "ledger_rows": 10
+  },
+  "read_only": true,
+  "badge": "NO-GO / PENDING \u2014 demo forward-test fills required; live execution disabled"
+}

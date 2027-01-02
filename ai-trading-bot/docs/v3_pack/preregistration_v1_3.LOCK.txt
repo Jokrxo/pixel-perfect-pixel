@@ -1,9 +1,0 @@
-PHASE 0 PRE-REGISTRATION — v1.3 LOCK RECORD
-=========================================
-File:      Phase0_PreRegistration_v1.3.md
-SHA-256:   9caaa814fa80af633351445314d573f23f0050640ff62a583537c3ee34bbc337
-Created:   2027-01-02
-Status:    PROPOSED — the §4c table is filled from the statement, then becomes LOCKED when the user confirms v1.3 in chat.
-
-Rule: once locked, a version is never edited. Any change is a new version, written
-before new results are seen. Keep this file with the locked pre-registration.

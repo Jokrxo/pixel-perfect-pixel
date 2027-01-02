@@ -5,6 +5,7 @@ import { BrainCircuit, CheckCircle2, Eye, RefreshCw, ShieldAlert, XCircle, Arrow
 
 import { Button } from "@/components/ui/button";
 import { AccountRiskDisplays, DecisionTracker, TradeLevelChart, ValidationRail, VerdictBoard } from "@/components/market/AnalystDisplays";
+import { TradingBotStatus } from "@/components/market/TradingBotStatus";
 import { getAiTradePlans, type TradePlan } from "@/lib/analyst.functions";
 import { useRiskGuard } from "@/lib/risk-guard";
 import { canProceedWithPlan, planGeometry } from "@/lib/trade-display";
@@ -151,6 +152,8 @@ function AnalystPage() {
           </div>
           <AccountRiskDisplays />
         </div>
+
+        <TradingBotStatus />
       </div>
     </main>
   );
